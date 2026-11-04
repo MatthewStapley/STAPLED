@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" role="img" aria-label="Stapled.">
+  <!-- The StapleMark (src/components/ui/StapleMark.astro) on an ink tile:
+       lime crown, paper legs. Strokes sit on whole/half pixels so it stays
+       crisp at 16×16 (each unit = 0.5px there, stroke = 2px). -->
+  <rect width="32" height="32" rx="7" fill="#111111" />
+  <path d="M6 12 V21 M26 12 V21" fill="none" stroke="#F5F3EE" stroke-width="4" stroke-linecap="round" />
+  <path d="M6 12 H26" fill="none" stroke="#C8F560" stroke-width="4" stroke-linecap="round" />
+</svg>
