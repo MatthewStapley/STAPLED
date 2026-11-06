@@ -1,8 +1,8 @@
 ---
-// Possibilities: the finished FORM Bathrooms concept first, then two working
-// examples of features (a gallery and an enquiry-form builder), then a short
-// list of other features. Working examples are labelled as such; nothing on
-// this page is client work.
+// Possibilities: the finished FORM Bathrooms and Linework Electrical concepts,
+// then two working examples of features (a gallery and an enquiry-form
+// builder), then a short list of other features. Working examples are labelled
+// as such; nothing on this page is client work.
 //
 // No before/after comparison: the demo has no matched "before" photo of any
 // room, and pairing unrelated images would misrepresent a renovation.
@@ -10,6 +10,7 @@ import SiteLayout from "../layouts/SiteLayout.astro";
 import PageHero from "../components/ui/PageHero.astro";
 import DemoShowcase from "../components/ui/DemoShowcase.astro";
 import ContactBand from "../components/ui/ContactBand.astro";
+import { electricianDemoUrl } from "../data/config";
 
 const img = (name: string) => `/images/form-demo/${name}`;
 
@@ -33,6 +34,29 @@ const fields = [
   { id: "call", label: "Best time to call", on: false },
 ];
 
+// Real screenshots of the Linework Electrical demo (captured 6 Nov 2026).
+const electrical = {
+  id: "electrical",
+  eyebrow: "Concept website",
+  heading: "Electrical",
+  lead: "A website concept for electricians, with interactive lighting, clear services and a guided quote journey.",
+  points: [
+    "Lighting circuits you can switch on and off",
+    "Service pages that explain what's included",
+    "A four-step quote journey that takes about two minutes",
+    "Clear routes to a quote on every screen",
+  ],
+  href: electricianDemoUrl,
+  cta: "Explore the electrical demo",
+  credit:
+    "Linework Electrical is a fictional brand I designed and built. A concept, not client work. Its images are illustrative, credited in the demo.",
+  imageDir: "/images/linework-demo",
+  desktopAlt:
+    "The Linework Electrical concept homepage on a laptop: the headline 'Every line accounted for.' beside a kitchen at dusk under three globe pendants, with switches for the lighting circuits.",
+  mobileAlt:
+    "The same concept on a phone, with the kitchen above the headline, quote button and circuit switches.",
+};
+
 const more = [
   { title: "Service and area pages", body: "A clear page for each service and the places you cover." },
   { title: "Tap to call or message", body: "Phone and WhatsApp one tap away on every page." },
@@ -44,13 +68,13 @@ const more = [
 
 <SiteLayout
   title="Possibilities | What your website could do | Stapled."
-  description="Explore a finished bathroom company website concept, try a working gallery and enquiry form builder, and see the features I build for trade and service businesses."
+  description="Explore finished bathroom and electrical website concepts, try a working gallery and enquiry form builder, and see the features I build for trade and service businesses."
   path="/possibilities/"
 >
   <PageHero
     eyebrow="Possibilities"
     heading="See what your website could do."
-    lead="Start with a finished concept, then try a couple of the features yourself."
+    lead="Start with two finished concepts, then try a couple of the features yourself."
   />
 
   <DemoShowcase id="concept" eyebrow="Featured concept" heading="FORM Bathrooms, a finished concept website." />
@@ -70,6 +94,8 @@ const more = [
       </div>
     </div>
   </section>
+
+  <DemoShowcase {...electrical} />
 
   <section class="try section" aria-labelledby="try-heading">
     <div class="container">
@@ -206,7 +232,7 @@ const more = [
   }
 
   .inside {
-    padding-block: clamp(3rem, 6vw, 4.5rem) 0;
+    padding-block: clamp(3rem, 6vw, 4.5rem);
   }
 
   .inside__grid {

@@ -1,8 +1,12 @@
 ---
-// The FORM Bathrooms concept, presented on real screenshots of the finished
-// demo site (captured 28 Oct 2026). It's a fictional brand: always labelled
-// as a concept, and its photography is Unsplash inspiration, never Stapled.
-// or client work. Photographers are credited in the demo itself.
+// A finished concept website, presented on real screenshots of the demo.
+// With no props it shows FORM Bathrooms (captured 28 Oct 2026); pass the
+// content props to show another concept. Concepts are fictional brands:
+// always labelled as a concept, never presented as Stapled. or client work.
+// FORM's photography is Unsplash inspiration, credited in the demo itself.
+//
+// Each concept keeps its screenshots in one folder under public/images/, as
+// desktop-960, desktop-1600 (16:10), mobile-390 and mobile-780 (390:844) webp.
 //
 // Interactions (all optional; the section is complete without them):
 // - a Desktop/Mobile switch that brings either device forward, with the
@@ -16,6 +20,14 @@ interface Props {
   headingLevel?: "h2" | "h3";
   eyebrow?: string;
   heading?: string;
+  lead?: string;
+  points?: string[];
+  href?: string;
+  cta?: string;
+  credit?: string;
+  imageDir?: string;
+  desktopAlt?: string;
+  mobileAlt?: string;
 }
 
 const {
@@ -23,9 +35,22 @@ const {
   headingLevel: H = "h2",
   eyebrow = "Concept website",
   heading = "A bathroom company website, built to show the work.",
+  lead = "FORM Bathrooms is a fictional brand I designed and built to show what a renovation company's website can feel like.",
+  points = [
+    "Scroll-led storytelling, chapter by chapter",
+    "Material styles compared side by side",
+    "An inspiration gallery with a full-screen viewer",
+    "Clear routes to an enquiry on every screen",
+  ],
+  href = bathroomDemoUrl,
+  cta = "Explore the bathroom demo",
+  credit = "A concept, not client work. Photography is Unsplash inspiration, credited in the demo.",
+  imageDir = "/images/form-demo",
+  desktopAlt = "The FORM Bathrooms concept homepage on a laptop: the headline 'A better beginning. Every day.' beside a photo of a stone vanity and arched mirror.",
+  mobileAlt = "The same concept on a phone, with the headline and buttons stacked above the photo.",
 } = Astro.props;
 
-const img = (name: string) => `/images/form-demo/${name}`;
+const img = (name: string) => `${imageDir}/${name}`;
 ---
 
 <section class="demo" id={id} data-graphite data-demo aria-labelledby={`${id}-heading`}>
@@ -33,26 +58,17 @@ const img = (name: string) => `/images/form-demo/${name}`;
     <div class="demo__copy">
       <p class="eyebrow">{eyebrow}</p>
       <H id={`${id}-heading`} class="demo__heading">{heading}</H>
-      <p class="lead demo__lead">
-        FORM Bathrooms is a fictional brand I designed and built to show what a
-        renovation company's website can feel like.
-      </p>
+      <p class="lead demo__lead">{lead}</p>
       <ul class="demo__points">
-        <li>Scroll-led storytelling, chapter by chapter</li>
-        <li>Material styles compared side by side</li>
-        <li>An inspiration gallery with a full-screen viewer</li>
-        <li>Clear routes to an enquiry on every screen</li>
+        {points.map((p) => <li>{p}</li>)}
       </ul>
       <div class="demo__actions">
-        <a class="btn btn--lime" href={bathroomDemoUrl}>
-          Explore the bathroom demo
+        <a class="btn btn--lime" href={href}>
+          {cta}
           <svg class="btn__arrow" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
         </a>
       </div>
-      <p class="demo__credit">
-        A concept, not client work. Photography is Unsplash inspiration,
-        credited in the demo.
-      </p>
+      <p class="demo__credit">{credit}</p>
     </div>
 
     <div class="demo__visual">
@@ -79,7 +95,7 @@ const img = (name: string) => `/images/form-demo/${name}`;
                 height="1000"
                 loading="lazy"
                 decoding="async"
-                alt="The FORM Bathrooms concept homepage on a laptop: the headline 'A better beginning. Every day.' beside a photo of a stone vanity and arched mirror."
+                alt={desktopAlt}
               />
             </div>
             <div class="laptop__base" aria-hidden="true"></div>
@@ -94,7 +110,7 @@ const img = (name: string) => `/images/form-demo/${name}`;
                 height="844"
                 loading="lazy"
                 decoding="async"
-                alt="The same concept on a phone, with the headline and buttons stacked above the photo."
+                alt={mobileAlt}
               />
             </div>
           </figure>

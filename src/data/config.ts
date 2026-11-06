@@ -84,6 +84,12 @@ export const images = {
 export const bathroomDemoUrl =
   "https://matthewstapley.github.io/StapledRenovationDemo/bathroom/";
 
+// The electrician demo (Linework Electrical) is also a separate project
+// (github.com/MatthewStapley/stapled-electrician-demo), on GitHub Pages.
+// REPLACE if it moves to a custom domain.
+export const electricianDemoUrl =
+  "https://matthewstapley.github.io/stapled-electrician-demo/";
+
 // Interactive Concepts — full standalone concept pages (unlike the
 // visual-only cards in Work.astro), each showing a distinct brand built
 // for a different local trade. Fictional businesses only, invented for
