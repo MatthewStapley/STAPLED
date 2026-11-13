@@ -90,6 +90,11 @@ export const bathroomDemoUrl =
 export const electricianDemoUrl =
   "https://matthewstapley.github.io/stapled-electrician-demo/";
 
+// The scaffolding demo (Transom Scaffolding), also a separate project on
+// GitHub Pages. REPLACE if it moves to a custom domain.
+export const scaffoldingDemoUrl =
+  "https://matthewstapley.github.io/stapled-scaffolding-demo/";
+
 // Interactive Concepts — full standalone concept pages (unlike the
 // visual-only cards in Work.astro), each showing a distinct brand built
 // for a different local trade. Fictional businesses only, invented for
@@ -133,9 +138,11 @@ export const interactiveConcepts: {
 
 // Primary navigation for the redesign. "Our Work" joins this list once
 // Matt approves the first project to show (see the private launch notes).
+// Possibilities leads: the concept websites are the quickest way for a
+// visitor to judge the work.
 export const nav = [
-  { label: "Services", href: "/services/" },
   { label: "Possibilities", href: "/possibilities/" },
+  { label: "Services", href: "/services/" },
   { label: "About", href: "/about/" },
   { label: "Contact", href: "/contact/" },
 ];

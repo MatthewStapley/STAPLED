@@ -1,0 +1,820 @@
+---
+// The concept websites, shown large. A graphite introduction with an index,
+// then one band per project in that project's own palette, each with a
+// different composition so the three read as different pieces of work:
+//   1. Transom (featured): full-width desktop capture, then the copy beside
+//      a short motion preview taken from the demo.
+//   2. Linework: captures left, copy right.
+//   3. FORM: copy left, captures right.
+// Every project states it is a concept, with a plain "Explore" link to the
+// live demo. Nothing needs hovering to be found.
+//
+// Motion: only Transom's preview moves. It's a 124 KB muted loop that plays
+// while on screen, pauses when off screen, has a visible pause button, and
+// never autoplays for reduced-motion visitors (they get the still poster,
+// with a play button). Without JavaScript the poster shows.
+//
+// Props: `details` adds extra captures per project (used on /possibilities/);
+// `outro` adds the closing line with routes on (used on the homepage).
+import { projects } from "../../data/projects";
+import { ctas } from "../../data/config";
+
+interface Props {
+  details?: boolean;
+  outro?: boolean;
+}
+
+const { details = false, outro = false } = Astro.props;
+const layouts = ["featured", "left", "right"];
+const num = (i: number) => String(i + 1).padStart(2, "0");
+const arrow = `<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>`;
+---
+
+<section class="work" id="work" aria-labelledby="work-heading">
+  <div class="work__intro" data-graphite>
+    <div class="container work__intro-grid">
+      <div>
+        <p class="eyebrow">Concept work</p>
+        <h2 id="work-heading" class="work__heading">Three trades. Three very different websites.</h2>
+      </div>
+      <div>
+        <p class="lead work__lead">
+          Each is a fictional business I designed and built from scratch, to
+          show what a website could do for a firm like yours. They're
+          concepts, not client work, and every one is live to explore.
+        </p>
+        <ol class="work__index" aria-label="The concepts">
+          {projects.map((p, i) => (
+            <li>
+              <a href={`#${p.slug}`}>
+                <span class="work__index-n" aria-hidden="true">{num(i)}</span>
+                <span class="work__index-name">{p.name}</span>
+                <span class="work__index-sector">{p.sector}</span>
+              </a>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </div>
+  </div>
+
+  {projects.map((p, i) => (
+    <article
+      class={`project project--${layouts[i % layouts.length]} project--${p.slug}`}
+      id={p.slug}
+      aria-labelledby={`${p.slug}-name`}
+      style={`--p-bg:${p.theme.bg};--p-ink:${p.theme.ink};--p-muted:${p.theme.muted};--p-line:${p.theme.line};--p-accent:${p.theme.accent};--p-accent-ink:${p.theme.accentInk};`}
+      data-project
+    >
+      <div class="container project__grid">
+        <header class="project__head">
+          <p class="project__meta">
+            <span class="project__n">{num(i)}</span>
+            <span>{p.sector}</span>
+            <span class="project__tag">Concept demo</span>
+          </p>
+          <h3 id={`${p.slug}-name`} class="project__name">{p.name}</h3>
+          <p class="project__setting">Fictional business · {p.setting}</p>
+        </header>
+
+        <figure class="project__shots reveal">
+          <div class="project__desktop">
+            <img
+              src={`${p.imageDir}/desktop-1600.webp`}
+              srcset={`${p.imageDir}/desktop-960.webp 960w, ${p.imageDir}/desktop-1600.webp 1600w`}
+              sizes={i === 0 ? "(min-width: 1330px) 1232px, calc(100vw - 2 * clamp(1.25rem, 4vw, 3rem))" : "(min-width: 960px) 60vw, 92vw"}
+              width="1600"
+              height="1000"
+              loading="lazy"
+              decoding="async"
+              alt={p.desktopAlt}
+            />
+          </div>
+          <div class="project__phone">
+            <img
+              src={`${p.imageDir}/mobile-390.webp`}
+              srcset={`${p.imageDir}/mobile-390.webp 390w, ${p.imageDir}/mobile-780.webp 780w`}
+              sizes="(min-width: 960px) 240px, 40vw"
+              width="390"
+              height="844"
+              loading="lazy"
+              decoding="async"
+              alt={p.mobileAlt}
+            />
+          </div>
+          {/* The whole preview opens the demo too; the labelled link below is
+              the one keyboard and screen reader users reach. */}
+          <a class="project__shots-link" href={p.href} tabindex="-1" aria-hidden="true"></a>
+        </figure>
+
+        <div class="project__body">
+          <p class="project__summary">{p.summary}</p>
+          <ul class="project__points">
+            {p.highlights.map((h) => <li>{h}</li>)}
+          </ul>
+          <a class="project__cta" href={p.href}>
+            {p.cta}
+            <Fragment set:html={arrow} />
+          </a>
+          <p class="project__credit">{p.credit}</p>
+        </div>
+
+        {p.motion && (
+          <figure class="project__motion" data-motion>
+            <div class="motion__frame">
+              <video
+                class="motion__video"
+                width={p.motion.width}
+                height={p.motion.height}
+                poster={p.motion.poster}
+                muted
+                loop
+                playsinline
+                preload="none"
+                aria-label={p.motion.alt}
+              >
+                <source src={p.motion.src} type="video/mp4" />
+              </video>
+              <button type="button" class="motion__toggle" data-motion-toggle data-state="playing" hidden>
+                <span class="motion__icon" aria-hidden="true"></span>
+                <span data-motion-label>Pause animation</span>
+              </button>
+            </div>
+            <figcaption class="project__caption">{p.motion.caption}</figcaption>
+          </figure>
+        )}
+
+        {details && p.details && (
+          <div class={`project__details project__details--${p.details.length}`}>
+            {p.details.map((d) => (
+              <figure class="project__detail reveal">
+                <img
+                  src={`${d.src}-960.webp`}
+                  srcset={`${d.src}-960.webp 960w, ${d.src}-1600.webp 1600w`}
+                  sizes={p.details!.length > 1 ? "(min-width: 960px) 600px, 92vw" : "(min-width: 960px) 820px, 92vw"}
+                  width="1600"
+                  height={d.src.includes("form-demo") ? 848 : 1000}
+                  loading="lazy"
+                  decoding="async"
+                  alt={d.alt}
+                />
+                <figcaption class="project__caption">{d.caption}</figcaption>
+              </figure>
+            ))}
+          </div>
+        )}
+      </div>
+    </article>
+  ))}
+
+  {outro && (
+    <div class="work__outro">
+      <div class="container work__outro-inner">
+        <p class="work__outro-text">
+          Like the feel of one of these? Your site would be built around your
+          own business, your area and the way your customers get in touch.
+        </p>
+        <div class="work__outro-links">
+          <a href={ctas.primary.href} class="link-arrow">
+            {ctas.primary.label}
+            <Fragment set:html={arrow} />
+          </a>
+          <a href="/possibilities/" class="link-arrow work__outro-secondary">
+            Try features on Possibilities
+            <Fragment set:html={arrow} />
+          </a>
+        </div>
+      </div>
+    </div>
+  )}
+</section>
+
+<style>
+  /* Introduction ----------------------------------------------------- */
+  .work__intro {
+    padding-block: clamp(3.5rem, 7vw, 5.5rem);
+  }
+
+  /* On the homepage the hero stage overlaps the top of this band. */
+  @media (min-width: 960px) {
+    :global(.hero) + .work .work__intro {
+      padding-top: calc(clamp(3.5rem, 7vw, 5.5rem) + 3rem);
+    }
+  }
+
+  .work__intro-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    gap: 2rem clamp(2.5rem, 6vw, 6rem);
+    align-items: end;
+  }
+
+  .work__heading {
+    margin-top: 1.25rem;
+    font-size: clamp(2.1rem, 4.6vw, 3.9rem);
+    line-height: 1;
+    font-weight: 640;
+    letter-spacing: -0.035em;
+    max-width: 14ch;
+    text-wrap: balance;
+  }
+
+  .work__lead {
+    max-width: 46ch;
+  }
+
+  .work__index {
+    margin-top: 1.75rem;
+    border-top: 1px solid rgb(245 243 238 / 0.16);
+  }
+
+  .work__index a {
+    display: grid;
+    grid-template-columns: 2.25rem minmax(0, 1fr) auto;
+    align-items: baseline;
+    gap: 0.75rem;
+    padding: 0.85rem 0.25rem;
+    border-bottom: 1px solid rgb(245 243 238 / 0.16);
+    text-decoration: none;
+    transition: background 0.3s var(--ease-out), padding 0.3s var(--ease-out);
+  }
+
+  .work__index a:hover {
+    background: rgb(245 243 238 / 0.05);
+    padding-inline: 0.75rem;
+  }
+
+  .work__index-n {
+    font-size: 0.8rem;
+    font-variant-numeric: tabular-nums;
+    color: var(--colour-lime);
+  }
+
+  .work__index-name {
+    font-family: var(--font-display);
+    font-size: 1.15rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+
+  .work__index-sector {
+    font-size: 0.875rem;
+    color: var(--colour-on-dark-muted);
+    text-align: right;
+  }
+
+  /* Project band ----------------------------------------------------- */
+  .project {
+    background: var(--p-bg);
+    color: var(--p-ink);
+    padding-block: clamp(4rem, 8vw, 7.5rem);
+    overflow: hidden;
+  }
+
+  .project :focus-visible {
+    outline: 2px solid var(--p-ink);
+    outline-offset: 3px;
+  }
+
+  .project__grid {
+    display: grid;
+    gap: clamp(2rem, 4vw, 3.5rem) clamp(2rem, 5vw, 5rem);
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "head" "shots" "body" "motion" "details";
+  }
+
+  .project__head {
+    grid-area: head;
+  }
+
+  .project__shots {
+    grid-area: shots;
+  }
+
+  .project__body {
+    grid-area: body;
+  }
+
+  .project__motion {
+    grid-area: motion;
+  }
+
+  .project__details {
+    grid-area: details;
+  }
+
+  .project__meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 1rem;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--p-muted);
+  }
+
+  .project__n {
+    font-variant-numeric: tabular-nums;
+    color: var(--p-ink);
+  }
+
+  .project__tag {
+    padding: 0.3rem 0.65rem;
+    border-radius: 999px;
+    border: 1px solid var(--p-line);
+    font-size: 0.72rem;
+    letter-spacing: 0.06em;
+    color: var(--p-ink);
+  }
+
+  .project__name {
+    margin-top: 1rem;
+    font-size: clamp(2.5rem, 6.2vw, 5.4rem);
+    line-height: 0.95;
+    font-weight: 650;
+    letter-spacing: -0.04em;
+    text-wrap: balance;
+  }
+
+  .project__setting {
+    margin-top: 0.85rem;
+    color: var(--p-muted);
+  }
+
+  /* Captures: a real screenshot in a slim frame, with the phone view
+     overlapping a corner. No fake browser chrome. */
+  .project__shots {
+    position: relative;
+    margin: 0;
+    padding-bottom: 7%;
+  }
+
+  .project__desktop {
+    overflow: hidden;
+    border-radius: clamp(8px, 1.2vw, 14px);
+    box-shadow:
+      0 0 0 1px var(--p-line),
+      0 40px 80px -48px rgb(0 0 0 / 0.55);
+  }
+
+  .project__desktop img,
+  .project__phone img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .project__phone {
+    position: absolute;
+    bottom: 0;
+    right: 3%;
+    width: 21%;
+    padding: 1.6%;
+    border-radius: clamp(18px, 2.6vw, 34px);
+    background: #0b0c0d;
+    box-shadow:
+      inset 0 0 0 1px rgb(255 255 255 / 0.12),
+      0 34px 60px -28px rgb(0 0 0 / 0.75);
+  }
+
+  .project__phone img {
+    border-radius: clamp(12px, 2vw, 26px);
+  }
+
+  .project__shots-link {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    border-radius: 14px;
+  }
+
+  .project__shots-link:hover ~ *,
+  .project__shots:hover .project__desktop {
+    box-shadow:
+      0 0 0 1px var(--p-ink),
+      0 40px 80px -48px rgb(0 0 0 / 0.55);
+  }
+
+  /* Copy ------------------------------------------------------------- */
+  .project__summary {
+    font-size: clamp(1.1rem, 1.6vw, 1.3rem);
+    line-height: 1.5;
+    max-width: 52ch;
+  }
+
+  .project__points {
+    margin-top: 1.5rem;
+    display: grid;
+    gap: 0.6rem;
+    max-width: 52ch;
+  }
+
+  .project__points li {
+    position: relative;
+    padding-left: 1.4rem;
+    color: var(--p-ink);
+  }
+
+  .project__points li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.6em;
+    width: 8px;
+    height: 8px;
+    border-radius: 2px;
+    background: var(--p-accent);
+  }
+
+  .project__cta {
+    margin-top: 2rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    min-height: 52px;
+    padding: 0 1.5rem;
+    border-radius: 999px;
+    background: var(--p-accent);
+    color: var(--p-accent-ink);
+    font-weight: 600;
+    text-decoration: none;
+    transition: transform 0.3s var(--ease-out), box-shadow 0.3s var(--ease-out);
+  }
+
+  .project__cta :global(svg) {
+    width: 18px;
+    height: 18px;
+    transition: transform 0.3s var(--ease-out);
+  }
+
+  .project__cta:hover {
+    box-shadow: 0 14px 30px -16px var(--p-accent);
+  }
+
+  .project__cta:hover :global(svg),
+  .project__cta:focus-visible :global(svg) {
+    transform: translateX(3px);
+  }
+
+  .project__cta:active {
+    transform: scale(0.98);
+  }
+
+  .project__credit {
+    margin-top: 1.25rem;
+    max-width: 52ch;
+    font-size: 0.85rem;
+    line-height: 1.5;
+    color: var(--p-muted);
+  }
+
+  .project__caption {
+    margin-top: 0.75rem;
+    font-size: 0.875rem;
+    color: var(--p-muted);
+  }
+
+  /* Motion preview --------------------------------------------------- */
+  .project__motion {
+    margin: 0;
+  }
+
+  .motion__frame {
+    position: relative;
+    overflow: hidden;
+    border-radius: 12px;
+    box-shadow: 0 0 0 1px var(--p-line);
+    background: #16191b;
+  }
+
+  .motion__video {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .motion__toggle {
+    position: absolute;
+    right: 0.75rem;
+    bottom: 0.75rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 44px;
+    padding: 0 1rem;
+    border: 1px solid var(--p-line);
+    border-radius: 999px;
+    background: rgb(14 16 18 / 0.85);
+    color: var(--p-ink);
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .motion__toggle[hidden] {
+    display: none;
+  }
+
+  .motion__toggle:hover {
+    border-color: var(--p-ink);
+  }
+
+  /* Pause bars while playing; a play triangle while paused. */
+  .motion__icon {
+    width: 10px;
+    height: 12px;
+    border-inline: 3px solid currentColor;
+    box-sizing: border-box;
+  }
+
+  .motion__toggle[data-state="paused"] .motion__icon {
+    border: 0;
+    width: 0;
+    height: 0;
+    border-block: 6px solid transparent;
+    border-left: 10px solid currentColor;
+  }
+
+  /* Details ---------------------------------------------------------- */
+  .project__details {
+    display: grid;
+    gap: 1.5rem;
+  }
+
+  .project__detail {
+    margin: 0;
+  }
+
+  .project__detail img {
+    width: 100%;
+    height: auto;
+    border-radius: 12px;
+    box-shadow: 0 0 0 1px var(--p-line);
+  }
+
+  /* Per-project type: a nod to each demo's own lettering. */
+  .project--transom .project__name {
+    text-transform: uppercase;
+    font-weight: 760;
+    letter-spacing: -0.03em;
+  }
+
+  .project--transom .project__name::after {
+    content: "";
+    display: inline-block;
+    width: 0.16em;
+    height: 0.16em;
+    margin-left: 0.06em;
+    background: var(--p-accent);
+  }
+
+  .project--linework .project__name {
+    font-weight: 520;
+    letter-spacing: -0.045em;
+  }
+
+  .project--form .project__name {
+    font-weight: 380;
+    letter-spacing: -0.035em;
+  }
+
+  /* Wide layouts ----------------------------------------------------- */
+  @media (min-width: 960px) {
+    .project--featured .project__grid {
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      grid-template-areas:
+        "head head"
+        "shots shots"
+        "body motion"
+        "details details";
+      align-items: start;
+    }
+
+    .project--featured .project__shots {
+      padding-bottom: 5%;
+    }
+
+    .project--featured .project__phone {
+      width: 17%;
+      right: 4%;
+    }
+
+    .project--featured .project__body {
+      padding-top: 1rem;
+    }
+
+    .project--featured .project__motion {
+      max-width: 440px;
+      justify-self: end;
+      width: 100%;
+    }
+
+    .project--left .project__grid {
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.65fr);
+      grid-template-areas:
+        "shots head"
+        "shots body"
+        "details details";
+      grid-template-rows: auto 1fr;
+      align-items: start;
+    }
+
+    /* Side layouts: the phone hangs below the desktop capture, so it
+       covers little of it, and the pair sits level with the copy. */
+    .project--left .project__shots,
+    .project--right .project__shots {
+      align-self: center;
+      padding-bottom: 22%;
+    }
+
+    .project--left .project__phone {
+      right: auto;
+      left: 4%;
+    }
+
+    .project--right .project__grid {
+      grid-template-columns: minmax(0, 0.65fr) minmax(0, 1.35fr);
+      grid-template-areas:
+        "head shots"
+        "body shots"
+        "details details";
+      grid-template-rows: auto 1fr;
+      align-items: start;
+    }
+
+    .project--right .project__phone {
+      right: 4%;
+    }
+
+    .project--left .project__head,
+    .project--right .project__head {
+      padding-top: 1rem;
+    }
+
+    .project--left .project__name,
+    .project--right .project__name {
+      font-size: clamp(2.4rem, 4.2vw, 3.9rem);
+    }
+
+    /* The side layouts bleed their captures past the container edge. */
+    .project--left .project__shots {
+      margin-left: calc(-1 * min(var(--gutter), 3rem) / 2);
+    }
+
+    .project--right .project__shots {
+      margin-right: calc(-1 * min(var(--gutter), 3rem) / 2);
+    }
+
+    .project__details--1 {
+      grid-template-columns: minmax(0, 0.7fr);
+    }
+
+    .project--left .project__details--1 {
+      justify-content: end;
+    }
+
+    .project__details--2 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 959px) {
+    .work__intro-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .project__phone {
+      width: 30%;
+    }
+
+    .project__shots {
+      padding-bottom: 12%;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .project__phone {
+      width: 36%;
+      right: 2%;
+    }
+
+    .project__shots {
+      padding-bottom: 18%;
+    }
+
+    .work__index a {
+      grid-template-columns: 2rem minmax(0, 1fr);
+    }
+
+    .work__index-sector {
+      grid-column: 2;
+      text-align: left;
+    }
+
+    .project__cta {
+      width: 100%;
+      justify-content: center;
+    }
+  }
+
+  /* Outro ------------------------------------------------------------ */
+  .work__outro {
+    padding-block: clamp(3rem, 6vw, 4.5rem);
+    border-bottom: 1px solid var(--colour-border);
+  }
+
+  .work__outro-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.25rem 3rem;
+  }
+
+  .work__outro-text {
+    max-width: 48ch;
+    font-size: clamp(1.1rem, 1.6vw, 1.3rem);
+    line-height: 1.45;
+    font-weight: 500;
+  }
+
+  .work__outro-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 2rem;
+  }
+
+  .work__outro-secondary {
+    color: var(--colour-text-2);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .work__index a,
+    .project__cta,
+    .project__cta :global(svg) {
+      transition: none;
+    }
+  }
+</style>
+
+<script>
+  // Transom's motion preview: plays only while on screen, honours a visitor's
+  // pause, and never starts by itself under reduced motion.
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  for (const fig of document.querySelectorAll<HTMLElement>("[data-motion]")) {
+    const video = fig.querySelector<HTMLVideoElement>("video");
+    const toggle = fig.querySelector<HTMLButtonElement>("[data-motion-toggle]");
+    const label = fig.querySelector<HTMLElement>("[data-motion-label]");
+    if (!video || !toggle || !label) continue;
+
+    let userPaused = reduce.matches;
+    let inView = false;
+
+    const render = () => {
+      const paused = video.paused;
+      toggle.dataset.state = paused ? "paused" : "playing";
+      label.textContent = paused ? "Play animation" : "Pause animation";
+    };
+
+    const sync = () => {
+      if (inView && !userPaused) {
+        video.play().catch(() => {}).finally(render);
+      } else {
+        video.pause();
+        render();
+      }
+    };
+
+    toggle.hidden = false;
+    render();
+
+    toggle.addEventListener("click", () => {
+      userPaused = !video.paused;
+      if (!userPaused) inView = true;
+      sync();
+    });
+
+    video.addEventListener("play", render);
+    video.addEventListener("pause", render);
+
+    reduce.addEventListener?.("change", () => {
+      if (reduce.matches) {
+        userPaused = true;
+        sync();
+      }
+    });
+
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(
+        (entries) => {
+          inView = entries.some((e) => e.isIntersecting);
+          sync();
+        },
+        { threshold: 0.35 }
+      ).observe(video);
+    }
+  }
+</script>

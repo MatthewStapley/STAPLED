@@ -1,6 +1,7 @@
 ---
-// Possibilities: the finished FORM Bathrooms and Linework Electrical concepts,
-// then two working examples of features (a gallery and an enquiry-form
+// Possibilities: the three finished concept websites (Transom Scaffolding,
+// Linework Electrical, FORM Bathrooms) with extra captures of each, then two
+// working examples of features (a gallery and an enquiry-form
 // builder), then a short list of other features. Working examples are labelled
 // as such; nothing on this page is client work.
 //
@@ -8,9 +9,8 @@
 // room, and pairing unrelated images would misrepresent a renovation.
 import SiteLayout from "../layouts/SiteLayout.astro";
 import PageHero from "../components/ui/PageHero.astro";
-import DemoShowcase from "../components/ui/DemoShowcase.astro";
+import ProjectShowcase from "../components/ui/ProjectShowcase.astro";
 import ContactBand from "../components/ui/ContactBand.astro";
-import { electricianDemoUrl } from "../data/config";
 
 const img = (name: string) => `/images/form-demo/${name}`;
 
@@ -34,29 +34,6 @@ const fields = [
   { id: "call", label: "Best time to call", on: false },
 ];
 
-// Real screenshots of the Linework Electrical demo (captured 6 Nov 2026).
-const electrical = {
-  id: "electrical",
-  eyebrow: "Concept website",
-  heading: "Electrical",
-  lead: "A website concept for electricians, with interactive lighting, clear services and a guided quote journey.",
-  points: [
-    "Lighting circuits you can switch on and off",
-    "Service pages that explain what's included",
-    "A four-step quote journey that takes about two minutes",
-    "Clear routes to a quote on every screen",
-  ],
-  href: electricianDemoUrl,
-  cta: "Explore the electrical demo",
-  credit:
-    "Linework Electrical is a fictional brand I designed and built. A concept, not client work. Its images are illustrative, credited in the demo.",
-  imageDir: "/images/linework-demo",
-  desktopAlt:
-    "The Linework Electrical concept homepage on a laptop: the headline 'Every line accounted for.' beside a kitchen at dusk under three globe pendants, with switches for the lighting circuits.",
-  mobileAlt:
-    "The same concept on a phone, with the kitchen above the headline, quote button and circuit switches.",
-};
-
 const more = [
   { title: "Service and area pages", body: "A clear page for each service and the places you cover." },
   { title: "Tap to call or message", body: "Phone and WhatsApp one tap away on every page." },
@@ -68,34 +45,16 @@ const more = [
 
 <SiteLayout
   title="Possibilities | What your website could do | Stapled."
-  description="Explore finished bathroom and electrical website concepts, try a working gallery and enquiry form builder, and see the features I build for trade and service businesses."
+  description="Explore finished scaffolding, electrical and bathroom website concepts, try a working gallery and enquiry form builder, and see the features I build for trade and service businesses."
   path="/possibilities/"
 >
   <PageHero
     eyebrow="Possibilities"
     heading="See what your website could do."
-    lead="Start with two finished concepts, then try a couple of the features yourself."
+    lead="Start with three finished concept websites, then try a couple of the features yourself."
   />
 
-  <DemoShowcase id="concept" eyebrow="Featured concept" heading="FORM Bathrooms, a finished concept website." />
-
-  <section class="inside" aria-labelledby="inside-heading">
-    <div class="container">
-      <h2 id="inside-heading" class="inside__heading">Inside the demo</h2>
-      <div class="inside__grid">
-        <figure class="inside__shot">
-          <img src={img("details-section-960.webp")} srcset={`${img("details-section-960.webp")} 960w, ${img("details-section-1600.webp")} 1600w`} sizes="(min-width: 900px) 600px, 92vw" width="1600" height="848" loading="lazy" decoding="async" alt="The demo's 'Small things, done properly' section, with close-up photos of brass tapware and a note on surfaces." />
-          <figcaption>Finishing details, each with its photo credit.</figcaption>
-        </figure>
-        <figure class="inside__shot">
-          <img src={img("gallery-section-960.webp")} srcset={`${img("gallery-section-960.webp")} 960w, ${img("gallery-section-1600.webp")} 1600w`} sizes="(min-width: 900px) 600px, 92vw" width="1600" height="848" loading="lazy" decoding="async" alt="The demo's 'Rooms worth borrowing from' gallery, explaining the photos are Unsplash inspiration, not FORM projects." />
-          <figcaption>An inspiration gallery that says plainly where its photos come from.</figcaption>
-        </figure>
-      </div>
-    </div>
-  </section>
-
-  <DemoShowcase {...electrical} />
+  <ProjectShowcase details />
 
   <section class="try section" aria-labelledby="try-heading">
     <div class="container">
@@ -225,39 +184,9 @@ const more = [
 </script>
 
 <style>
-  .inside__heading,
   .more__heading {
     font-size: clamp(1.5rem, 2.6vw, 2rem);
     letter-spacing: -0.02em;
-  }
-
-  .inside {
-    padding-block: clamp(3rem, 6vw, 4.5rem);
-  }
-
-  .inside__grid {
-    margin-top: 1.5rem;
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1.5rem;
-  }
-
-  .inside__shot {
-    margin: 0;
-  }
-
-  .inside__shot img {
-    width: 100%;
-    height: auto;
-    border-radius: var(--radius-md);
-    border: 1px solid var(--colour-border);
-    box-shadow: 0 30px 60px -40px rgb(17 17 17 / 0.45);
-  }
-
-  .inside__shot figcaption {
-    margin-top: 0.75rem;
-    font-size: 0.9rem;
-    color: var(--colour-text-2);
   }
 
   .try__heading {
@@ -619,7 +548,6 @@ const more = [
   }
 
   @media (max-width: 860px) {
-    .inside__grid,
     .builder,
     .gal {
       grid-template-columns: minmax(0, 1fr);

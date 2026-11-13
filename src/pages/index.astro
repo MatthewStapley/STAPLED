@@ -1,12 +1,13 @@
 ---
 // Homepage. Each section has one job: the hero says what Stapled. does and
-// shows it (the bathroom concept), the note beneath explains that concept,
-// then services, how useful features work (the customer story), how
-// working together happens, who Matt is, and how to get in touch.
+// shows it (the bathroom concept), the concept work beneath shows the range
+// (three finished concept websites, shown large), then services, how useful
+// features work (the customer story), how working together happens, who Matt
+// is, and how to get in touch.
 import SiteLayout from "../layouts/SiteLayout.astro";
 import Hero from "../components/home/Hero.astro";
 import ServiceIndex from "../components/home/ServiceIndex.astro";
-import DemoNote from "../components/home/DemoNote.astro";
+import ProjectShowcase from "../components/ui/ProjectShowcase.astro";
 import Story from "../components/home/Story.astro";
 import WorkingTogether from "../components/home/WorkingTogether.astro";
 import ContactBand from "../components/ui/ContactBand.astro";
@@ -14,7 +15,7 @@ import ContactBand from "../components/ui/ContactBand.astro";
 
 <SiteLayout>
   <Hero />
-  <DemoNote />
+  <ProjectShowcase outro />
   <ServiceIndex />
   <Story />
   <WorkingTogether />
@@ -51,7 +52,6 @@ import ContactBand from "../components/ui/ContactBand.astro";
       "#pricing": "/services/#pricing",
       "#faq": "/services/#faq",
       "#process": "/services/",
-      "#work": "/possibilities/",
       "#concepts": "/possibilities/",
       "#about": "/about/",
       "#transform": "/services/",

@@ -1,0 +1,179 @@
+// ---------------------------------------------------------------------------
+// CONCEPT PROJECTS
+// ---------------------------------------------------------------------------
+// The three finished concept websites shown on the homepage and on
+// /possibilities/. Each is a fictional business Matt designed and built, on
+// its own GitHub Pages site. They are concepts, never client work, and every
+// presentation of them must say so.
+//
+// Screenshots are real captures of each live demo (no browser chrome), kept
+// in one folder per project under public/images/:
+//   desktop-960 / desktop-1600 (16:10), mobile-390 / mobile-780 (390:844).
+// FORM and Linework were captured 28 Oct and 6 Nov 2026; Transom on
+// 13 Nov 2026.
+//
+// `theme` borrows each demo's own palette so every project keeps its
+// identity inside the Stapled. page. Text/background pairs meet WCAG AA.
+// ---------------------------------------------------------------------------
+
+import { bathroomDemoUrl, electricianDemoUrl, scaffoldingDemoUrl } from "./config";
+
+export interface ProjectDetail {
+  src: string; // path without the -960/-1600.webp suffix
+  alt: string;
+  caption: string;
+}
+
+export interface Project {
+  slug: string;
+  name: string;
+  sector: string;
+  setting: string;
+  summary: string;
+  highlights: string[];
+  href: string;
+  cta: string;
+  credit: string;
+  imageDir: string;
+  desktopAlt: string;
+  mobileAlt: string;
+  theme: {
+    bg: string;
+    ink: string;
+    muted: string;
+    line: string;
+    accent: string;
+    accentInk: string;
+  };
+  motion?: { src: string; poster: string; width: number; height: number; caption: string; alt: string };
+  details?: ProjectDetail[];
+}
+
+export const projects: Project[] = [
+  {
+    slug: "transom",
+    name: "Transom Scaffolding",
+    sector: "Scaffolding contractor",
+    setting: "Bristol, Bath and North Somerset",
+    summary:
+      "Scaffolding is hard to picture until it's up, so the site shows it going up. A townhouse is scaffolded lift by lift as you scroll, explaining each stage from survey to strike, and a postcode checker answers “do you cover me?” before anyone picks up the phone.",
+    highlights: [
+      "A scaffold that builds itself, stage by stage, as you scroll",
+      "Postcode checker with a schematic coverage map",
+      "Separate routes for homeowners and main contractors",
+      "Quote form, plus photos by WhatsApp for a quicker price",
+    ],
+    href: scaffoldingDemoUrl,
+    cta: "Explore the Transom demo",
+    credit:
+      "Transom Scaffolding is a fictional business I designed and built. A concept, not client work. Its project photos are licensed images of other people's buildings, labelled as illustrative in the demo.",
+    imageDir: "/images/transom-demo",
+    desktopAlt:
+      "The Transom Scaffolding concept homepage: the headline 'First on site. Last to leave.' in tall white capitals over a black-and-white photo of a scaffolded building, with an orange 'Request a quote' button.",
+    mobileAlt:
+      "The same concept on a phone, with the headline stacked over the photo above a full-width quote button.",
+    theme: {
+      bg: "#0e1012",
+      ink: "#f1f1ef",
+      muted: "#a9adb2",
+      line: "rgb(241 241 239 / 0.16)",
+      accent: "#ff5a1f",
+      accentInk: "#111111",
+    },
+    motion: {
+      src: "/images/transom-demo/build-720.mp4",
+      poster: "/images/transom-demo/build-poster-720.webp",
+      width: 720,
+      height: 798,
+      caption: "From the demo: the scaffold goes up as you scroll through the method.",
+      alt: "Line drawing of a townhouse being scaffolded: the plan is marked out, then standards, boards and ladders go up one lift at a time.",
+    },
+    details: [
+      {
+        src: "/images/transom-demo/coverage",
+        alt: "Transom's coverage section: the headline 'Bristol, Bath and around.', a postcode checker and a dark schematic map with rings around the yard near Avonmouth.",
+        caption: "Coverage, answered on the page: a postcode checker beside a map of the area.",
+      },
+    ],
+  },
+  {
+    slug: "linework",
+    name: "Linework Electrical",
+    sector: "Electrician",
+    setting: "Hampshire and the South Coast",
+    summary:
+      "A calm, exact site for an electrician, where the detail is the selling point. Visitors switch a kitchen's lighting circuits on and off in the opening screen, see how cable routes are planned before the plaster goes on, and reach a quote in four short steps.",
+    highlights: [
+      "Lighting circuits you can switch on and off",
+      "Service pages that explain what's included",
+      "A four-step quote journey that takes about two minutes",
+      "Clear routes to a quote on every screen",
+    ],
+    href: electricianDemoUrl,
+    cta: "Explore the Linework demo",
+    credit:
+      "Linework Electrical is a fictional brand I designed and built. A concept, not client work. Its images are illustrative, credited in the demo.",
+    imageDir: "/images/linework-demo",
+    desktopAlt:
+      "The Linework Electrical concept homepage: the headline 'Every line accounted for.' beside a kitchen at dusk under three globe pendants, with switches for the lighting circuits.",
+    mobileAlt:
+      "The same concept on a phone, with the kitchen above the headline, quote button and circuit switches.",
+    theme: {
+      bg: "#eeede8",
+      ink: "#141a26",
+      muted: "#4a5161",
+      line: "rgb(20 26 38 / 0.14)",
+      accent: "#141a26",
+      accentInk: "#f4f3ef",
+    },
+    details: [
+      {
+        src: "/images/linework-demo/plaster",
+        alt: "A Linework section with the headline 'The best electrical work disappears behind the plaster.' over a kitchen drawn in fine wireframe lines.",
+        caption: "The same kitchen redrawn as wiring, to explain work customers never see.",
+      },
+    ],
+  },
+  {
+    slug: "form",
+    name: "FORM Bathrooms",
+    sector: "Bathroom design and renovation",
+    setting: "A renovation company",
+    summary:
+      "A bathroom company sells a finished room, so this site behaves like a showroom. It tells the story of a renovation chapter by chapter, lets visitors compare material styles side by side, and keeps a route to an enquiry close at every step.",
+    highlights: [
+      "Scroll-led storytelling, chapter by chapter",
+      "Material styles compared side by side",
+      "An inspiration gallery with a full-screen viewer",
+      "Clear routes to an enquiry on every screen",
+    ],
+    href: bathroomDemoUrl,
+    cta: "Explore the FORM demo",
+    credit:
+      "FORM Bathrooms is a fictional brand I designed and built. A concept, not client work. Photography is Unsplash inspiration, credited in the demo.",
+    imageDir: "/images/form-demo",
+    desktopAlt:
+      "The FORM Bathrooms concept homepage: the headline 'A better beginning. Every day.' in a fine serif beside a photo of a stone vanity and arched mirror.",
+    mobileAlt: "The same concept on a phone, with the headline and buttons stacked above the photo.",
+    theme: {
+      bg: "#e9e3d9",
+      ink: "#1d1b18",
+      muted: "#57524a",
+      line: "rgb(29 27 24 / 0.14)",
+      accent: "#1d1b18",
+      accentInk: "#f3efe8",
+    },
+    details: [
+      {
+        src: "/images/form-demo/details-section",
+        alt: "The demo's 'Small things, done properly' section, with close-up photos of brass tapware and a note on surfaces.",
+        caption: "Finishing details, each with its photo credit.",
+      },
+      {
+        src: "/images/form-demo/gallery-section",
+        alt: "The demo's 'Rooms worth borrowing from' gallery, explaining the photos are Unsplash inspiration, not FORM projects.",
+        caption: "An inspiration gallery that says plainly where its photos come from.",
+      },
+    ],
+  },
+];
