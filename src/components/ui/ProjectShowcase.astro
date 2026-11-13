@@ -236,12 +236,19 @@ const arrow = `<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="
     padding: 0.85rem 0.25rem;
     border-bottom: 1px solid rgb(245 243 238 / 0.16);
     text-decoration: none;
-    transition: background 0.3s var(--ease-out), padding 0.3s var(--ease-out);
+    transition: background 0.3s var(--ease-out);
+  }
+
+  .work__index a > span {
+    transition: transform 0.3s var(--ease-out);
   }
 
   .work__index a:hover {
     background: rgb(245 243 238 / 0.05);
-    padding-inline: 0.75rem;
+  }
+
+  .work__index a:hover > span {
+    transform: translateX(0.5rem);
   }
 
   .work__index-n {
@@ -752,6 +759,7 @@ const arrow = `<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="
 
   @media (prefers-reduced-motion: reduce) {
     .work__index a,
+    .work__index a > span,
     .project__cta,
     .project__cta :global(svg) {
       transition: none;
