@@ -1,11 +1,13 @@
 ---
-import { site } from "../data/config";
+import { site, contact, business } from "../data/config";
 
 interface Props {
   title?: string;
   description?: string;
   path?: string;
   noindex?: boolean;
+  /** Extra schema.org nodes for this page, added to the @graph. */
+  schema?: Record<string, unknown>[];
 }
 
 const {
@@ -13,31 +15,55 @@ const {
   description = "Websites and digital support for trade and service businesses, built and looked after personally by Matt. Serving Southampton and businesses across the UK.",
   path = "/",
   noindex = false,
+  schema = [],
 } = Astro.props;
 
 const canonicalUrl = new URL(path, site.url).toString();
 const ogImageUrl = new URL("/og-image.svg", site.url).toString();
 
-const structuredData = {
-  "@context": "https://schema.org",
-  "@type": "ProfessionalService",
-  name: site.legalName,
+// Structured data describes only what's true and public: a sole trader's
+// web design business, run online, with no premises or opening hours. So
+// it's an Organization rather than a LocalBusiness type (which implies a
+// place customers visit), and it never includes the business address,
+// reviews or ratings. The WebSite block goes on the homepage only, as
+// Google reads site names from there.
+// https://developers.google.com/search/docs/appearance/site-names
+const orgId = `${site.url}/#organization`;
+const organization = {
+  "@type": "Organization",
+  "@id": orgId,
+  name: "Stapled",
+  alternateName: site.name,
+  url: `${site.url}/`,
+  logo: new URL("/staple-mark.svg", site.url).toString(),
   description: site.description,
-  url: site.url,
+  email: contact.email,
+  founder: { "@type": "Person", name: business.proprietor },
   areaServed: [
     { "@type": "City", name: "Southampton" },
     { "@type": "Country", name: "United Kingdom" },
   ],
-  founder: {
-    "@type": "Person",
-    name: "Matt",
-  },
+  sameAs: contact.instagramLink ? [contact.instagramLink] : undefined,
   makesOffer: [
     { "@type": "Offer", itemOffered: { "@type": "Service", name: "Website design and build" } },
     { "@type": "Offer", itemOffered: { "@type": "Service", name: "Website redesigns" } },
     { "@type": "Offer", itemOffered: { "@type": "Service", name: "Google Business Profile support" } },
     { "@type": "Offer", itemOffered: { "@type": "Service", name: "Website hosting and care" } },
   ],
+};
+
+const website = {
+  "@type": "WebSite",
+  "@id": `${site.url}/#website`,
+  name: "Stapled",
+  alternateName: [site.name, site.domain],
+  url: `${site.url}/`,
+  publisher: { "@id": orgId },
+};
+
+const structuredData = {
+  "@context": "https://schema.org",
+  "@graph": [organization, ...(path === "/" ? [website] : []), ...schema],
 };
 ---
 

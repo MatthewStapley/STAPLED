@@ -76,6 +76,22 @@ const faqs = [
     </section>
   ))}
 
+  <section class="trade section--tight" aria-labelledby="trade-heading">
+    <div class="container">
+      <a class="trade__card" href="/websites-for-electricians/">
+        <span class="trade__label">For electricians</span>
+        <div class="trade__body">
+          <h2 id="trade-heading" class="trade__title">Websites for electricians</h2>
+          <p class="trade__text">
+            What an electrician's site needs, what you'd supply, and a look
+            around Linework Electrical, a concept I built for the trade.
+          </p>
+        </div>
+        <svg class="trade__arrow" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+      </a>
+    </div>
+  </section>
+
   <section class="how section" aria-labelledby="how-heading">
     <div class="container">
       <p class="eyebrow">How it works</p>
@@ -256,6 +272,89 @@ const faqs = [
     background: var(--colour-bg);
     color: var(--colour-text-2);
     line-height: 1.55;
+  }
+
+  .trade {
+    border-top: 1px solid var(--colour-border);
+  }
+
+  .trade__card {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 1rem clamp(1.5rem, 4vw, 3rem);
+    padding: clamp(1.25rem, 3vw, 2rem) clamp(1.25rem, 3vw, 2.25rem);
+    border: 1px solid var(--colour-border);
+    border-radius: var(--radius-lg);
+    background: var(--colour-white);
+    text-decoration: none;
+    transition: border-color 0.3s var(--ease-out), box-shadow 0.3s var(--ease-out);
+  }
+
+  .trade__card:hover {
+    border-color: var(--colour-ink);
+    box-shadow: 0 18px 40px -30px rgb(17 17 17 / 0.45);
+  }
+
+  .trade__label {
+    padding: 0.3rem 0.75rem;
+    border-radius: 999px;
+    background: var(--colour-lime);
+    color: var(--colour-lime-ink);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .trade__body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+
+  .trade__title {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: clamp(1.35rem, 2.4vw, 1.75rem);
+    font-weight: 620;
+    letter-spacing: -0.02em;
+  }
+
+  .trade__text {
+    color: var(--colour-text-2);
+    line-height: 1.5;
+    max-width: 62ch;
+  }
+
+  .trade__arrow {
+    width: 1.5rem;
+    height: 1.5rem;
+    transition: transform 0.35s var(--ease-out);
+  }
+
+  .trade__card:hover .trade__arrow,
+  .trade__card:focus-visible .trade__arrow {
+    transform: translateX(4px);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .trade__card:hover .trade__arrow,
+    .trade__card:focus-visible .trade__arrow {
+      transform: none;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .trade__card {
+      grid-template-columns: minmax(0, 1fr) auto;
+    }
+
+    .trade__label {
+      grid-column: 1 / -1;
+      justify-self: start;
+    }
   }
 
   .how {

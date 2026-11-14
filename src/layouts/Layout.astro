@@ -6,10 +6,11 @@ interface Props {
   title?: string;
   description?: string;
   path?: string;
+  schema?: Record<string, unknown>[];
   noindex?: boolean;
 }
 
-const { title, description, path, noindex } = Astro.props;
+const { title, description, path, noindex, schema } = Astro.props;
 ---
 
 <!doctype html>
@@ -20,7 +21,7 @@ const { title, description, path, noindex } = Astro.props;
     <!-- Marks the page as script-capable before first paint, so reveal
          animations hide content only when the script that shows it can run. -->
     <script is:inline>document.documentElement.classList.add("js");</script>
-    <SEO title={title} description={description} path={path} noindex={noindex} />
+    <SEO title={title} description={description} path={path} noindex={noindex} schema={schema} />
 
     <link rel="icon" type="image/svg+xml" href="/staple-mark.svg" />
 

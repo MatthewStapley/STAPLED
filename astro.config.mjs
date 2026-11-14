@@ -21,10 +21,13 @@ export default defineConfig({
   },
   integrations: [
     // Generates /sitemap-index.xml + /sitemap-0.xml at build time. Pages that
-    // are marked noindex (thank-you, concept demos) are kept out of it.
+    // are marked noindex (the redirect pages above, concept demos) are kept
+    // out of it, so the sitemap lists only pages meant to be indexed.
     sitemap({
       filter: (page) =>
-        !page.includes('/thank-you') && !page.includes('/concepts/'),
+        !page.includes('/thank-you') &&
+        !page.includes('/work/') &&
+        !page.includes('/concepts/'),
     }),
   ],
 });

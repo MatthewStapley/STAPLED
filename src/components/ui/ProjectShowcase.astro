@@ -116,6 +116,12 @@ const arrow = `<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="
             {p.cta}
             <Fragment set:html={arrow} />
           </a>
+          {p.guide && (
+            <a class="project__guide" href={p.guide.href}>
+              {p.guide.label}
+              <Fragment set:html={arrow} />
+            </a>
+          )}
           <p class="project__credit">{p.credit}</p>
         </div>
 
@@ -467,6 +473,47 @@ const arrow = `<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="
 
   .project__cta:active {
     transform: scale(0.98);
+  }
+
+  /* Secondary route to the trade's own Stapled. page: a plain underlined
+     link under the demo button, so the demo stays the main action. */
+  .project__guide {
+    margin-top: 0.75rem;
+    width: fit-content;
+    display: flex;
+    align-items: center;
+    gap: 0.45em;
+    min-height: 44px;
+    font-weight: 600;
+    color: var(--p-ink);
+    text-decoration: underline;
+    text-decoration-color: var(--p-line);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.35em;
+    transition: text-decoration-color 0.3s var(--ease-out);
+  }
+
+  .project__guide:hover,
+  .project__guide:focus-visible {
+    text-decoration-color: currentColor;
+  }
+
+  .project__guide :global(svg) {
+    width: 1em;
+    height: 1em;
+    transition: transform 0.3s var(--ease-out);
+  }
+
+  .project__guide:hover :global(svg),
+  .project__guide:focus-visible :global(svg) {
+    transform: translateX(3px);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .project__guide:hover :global(svg),
+    .project__guide:focus-visible :global(svg) {
+      transform: none;
+    }
   }
 
   .project__credit {

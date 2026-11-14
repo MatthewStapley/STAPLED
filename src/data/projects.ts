@@ -45,6 +45,8 @@ export interface Project {
     accent: string;
     accentInk: string;
   };
+  /** A Stapled. page about websites for this trade, linked from the showcase. */
+  guide?: { href: string; label: string };
   motion?: { src: string; poster: string; width: number; height: number; caption: string; alt: string };
   details?: ProjectDetail[];
 }
@@ -111,6 +113,7 @@ export const projects: Project[] = [
     ],
     href: electricianDemoUrl,
     cta: "Explore the Linework demo",
+    guide: { href: "/websites-for-electricians/", label: "Websites for electricians" },
     credit:
       "Linework Electrical is a fictional brand I designed and built. A concept, not client work. Its images are illustrative, credited in the demo.",
     imageDir: "/images/linework-demo",

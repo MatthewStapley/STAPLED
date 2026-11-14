@@ -9,12 +9,13 @@ interface Props {
   title?: string;
   description?: string;
   path?: string;
+  schema?: Record<string, unknown>[];
 }
 
-const { title, description, path } = Astro.props;
+const { title, description, path, schema } = Astro.props;
 ---
 
-<Layout title={title} description={description} path={path}>
+<Layout title={title} description={description} path={path} schema={schema}>
   <Navigation />
   <main id="main">
     <slot />

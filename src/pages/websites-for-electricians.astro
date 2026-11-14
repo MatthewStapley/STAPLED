@@ -1,0 +1,889 @@
+---
+// Websites for electricians: the one trade-specific sales page (Nov 2026).
+//
+// Why electricians: in UK results checked on 14 Nov 2026, "website design
+// for electricians" returned web designers' service pages (people hiring
+// a web designer), while "websites for scaffolding companies" and
+// "websites for bathroom fitters" mostly returned local scaffolders,
+// fitters and directories (people hiring the trade). Linework Electrical,
+// a Hampshire-set concept, is the matching demo.
+//
+// Rules for this page:
+// - Linework is a fictional concept, never client work. Say so wherever it
+//   appears.
+// - No prices, testimonials, results or ranking promises. Everything is
+//   quoted in writing, as on /services/.
+// - Don't clone this page for other trades by swapping the trade name.
+import SiteLayout from "../layouts/SiteLayout.astro";
+import ContactBand from "../components/ui/ContactBand.astro";
+import { projects } from "../data/projects";
+import { steps } from "../data/services";
+import { contact, site } from "../data/config";
+
+const linework = projects.find((p) => p.slug === "linework")!;
+const dir = linework.imageDir;
+const t = linework.theme;
+
+const subject = "Website for my electrical business";
+const body = [
+  "Hi Matt,",
+  "",
+  "My name:",
+  "Business name:",
+  "The electrical work I do, and the areas I cover:",
+  "Current website or social media page (if any):",
+  "What I'd like help with:",
+  "",
+].join("\n");
+const mailto = `mailto:${contact.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+
+// What's in the Linework demo, described from the live demo itself.
+const inDemo = [
+  {
+    title: "A homepage you can switch on",
+    body: "The opening screen is a kitchen with three lighting circuits. Visitors switch the pendants, downlights and joinery lights on and off, which says more about lighting design than a paragraph could.",
+  },
+  {
+    title: "A page for each kind of job",
+    body: "Rewires, consumer units, lighting, EV charge points, testing and EICRs, renovations and larger projects. Each says what's included, how the job usually runs and what paperwork you get at the end.",
+  },
+  {
+    title: "The work behind the plaster, explained",
+    body: "How it works follows one wall from drawn plan to first fix, plaster and final test, then explains each certificate and why it's worth keeping.",
+  },
+  {
+    title: "A four-step quote request",
+    body: "The job, the property, the detail and the customer's own details. It asks the questions you'd ask on the phone: when the house was built, what board is there now, how much needs doing.",
+  },
+  {
+    title: "Case studies that say what they are",
+    body: "Write-ups of the reasoning behind each job. In the demo they're clearly labelled as illustrative; on your site they'd be your real jobs.",
+  },
+];
+
+// What an electrician's site needs. Judgement from building Linework and
+// from the questions customers ask, not measured results.
+const needs = [
+  {
+    title: "Pages for the jobs you want more of",
+    body: "Customers usually know what they need: a rewire, a new consumer unit, an EV charger, an EICR before they let a flat. A clear page for each, written about how you actually do it, answers them better than one long list of services.",
+  },
+  {
+    title: "Registration and insurance, shown properly",
+    body: "If you're registered with a scheme such as NICEIC or NAPIT, it's shown clearly using the scheme's own artwork, as its rules allow, with a note on how customers can check it. Nothing is shown that you don't hold.",
+  },
+  {
+    title: "Quote requests that ask the right questions",
+    body: "Type of property, roughly when it was built, what the board looks like, the postcode and the timescale, plus photos if the customer has them. You see the shape of the job before you call back.",
+  },
+  {
+    title: "The areas you cover, stated plainly",
+    body: "One clear statement of where you work, on the site and on an eligible Google Business Profile. Not dozens of near-identical town pages, which help nobody.",
+  },
+  {
+    title: "Your own jobs, not stock photos",
+    body: "Tidy boards, finished kitchens, cable runs before the plaster goes on. Photos from your phone are fine. I'll tell you what's worth taking on your next few jobs.",
+  },
+  {
+    title: "One tap to call or message",
+    body: "Most people find a trade on their phone. Your number, email or WhatsApp is always one tap away, and only the routes you actually answer are shown.",
+  },
+];
+
+const supply = [
+  "The services you want more of, and any you'd rather not be found for",
+  "The areas you cover, and roughly how far you'll travel",
+  "Your scheme registration and insurance details, if you'd like them shown",
+  "Photos of your own work: before, during and after where you have them",
+  "Genuine reviews or a link to them, if you have some",
+  "Your logo, if you have one, and the phone, email or WhatsApp you want enquiries to reach",
+  "Access to your domain and any existing website or Google Business Profile",
+];
+
+const faqs = [
+  {
+    q: "How much does a website for an electrician cost?",
+    a: "Every project is quoted individually. Once I understand your business and what you need the site to do, I'll send a written quote with what's included and the total price. Hosting and care, if you want it, is set out separately in the same quote. Nothing is payable until you accept it.",
+  },
+  {
+    q: "Will my site look like Linework?",
+    a: "Only if that suits you. Linework shows one direction: calm, precise and detailed. Your site is designed around your own business, the work you want more of and the customers you serve. Some electricians need something simpler, and that's fine.",
+  },
+  {
+    q: "Can you show my NICEIC or NAPIT logo?",
+    a: "Yes, if you're registered and the scheme's rules allow it. I'll use the artwork the scheme provides and can point customers to where they can check your registration. I won't show any scheme, qualification or accreditation you don't hold.",
+  },
+  {
+    q: "Can you get me to the top of Google?",
+    a: "Nobody can honestly promise a position. Rankings depend on many things outside any one website. What I can do is build a site that says clearly what you do and where, make it fast and well structured, and help with an eligible Google Business Profile.",
+  },
+  {
+    q: "Do I need a separate page for every town I cover?",
+    a: "Usually not. Pages that only swap the town name don't help customers, and Google's guidance warns against them. A clear statement of the areas you cover works better, with a separate page only where there's something genuinely different to say.",
+  },
+  {
+    q: "I don't have many photos of my work. Is that a problem?",
+    a: "No. We can start with what you have, and I'll suggest what to photograph on your next few jobs so the site can grow. I won't present stock photos as your work.",
+  },
+  {
+    q: "Can customers send photos of their consumer unit?",
+    a: "Yes. A quote request can ask for photos, or point customers to send them by email or WhatsApp if you'd rather. We'll agree which suits the way you work before anything is built.",
+  },
+  {
+    q: "Is Linework Electrical a real company?",
+    a: "No. Linework Electrical is a fictional business I designed and built to show what a website for an electrician could do. Its projects are illustrative, its contact details are examples, and nothing on it is an offer of electrical work.",
+  },
+];
+
+const schema = [
+  {
+    "@type": "Service",
+    "@id": `${site.url}/websites-for-electricians/#service`,
+    name: "Website design for electricians",
+    serviceType: "Website design",
+    url: `${site.url}/websites-for-electricians/`,
+    description:
+      "Website design, build and optional hosting for independent electricians and small electrical firms, quoted in writing.",
+    provider: { "@id": `${site.url}/#organization` },
+    areaServed: { "@type": "Country", name: "United Kingdom" },
+    audience: { "@type": "BusinessAudience", name: "Electricians and electrical contractors" },
+  },
+];
+
+const arrow = `<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>`;
+---
+
+<SiteLayout
+  title="Website Design for Electricians | Stapled."
+  description="Websites for independent electricians: a page for each job you do, your registration shown properly, and quote requests that ask the right questions."
+  path="/websites-for-electricians/"
+  schema={schema}
+>
+  <section class="eh" aria-labelledby="eh-heading">
+    <div class="container eh__grid">
+      <div class="eh__copy">
+        <p class="eyebrow eh__rise">For electricians</p>
+        <h1 id="eh-heading" class="eh__heading eh__rise">Websites for electricians.</h1>
+        <p class="lead eh__lead eh__rise">
+          For independent electricians and small electrical firms. A site
+          that explains the jobs you do, shows the registration and insurance
+          customers look for, and turns a search into a quote request with the
+          details you need to price it.
+        </p>
+        <div class="eh__actions eh__rise">
+          <a href={mailto} class="btn btn--lime">
+            Email me about your website
+            <svg class="btn__arrow" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+          </a>
+          <a href="#linework" class="link-arrow">
+            See the electrician concept
+            <Fragment set:html={arrow} />
+          </a>
+        </div>
+        <p class="eh__hint eh__rise">
+          The button opens your email app with a few headings filled in, or
+          write to <a href={`mailto:${contact.email}`}>{contact.email}</a>.
+        </p>
+      </div>
+
+      <figure class="eh__phone eh__rise" aria-labelledby="eh-phone-cap">
+        <img
+          src={`${dir}/mobile-390.webp`}
+          srcset={`${dir}/mobile-390.webp 390w, ${dir}/mobile-780.webp 780w`}
+          sizes="(min-width: 960px) 300px, 60vw"
+          width="390"
+          height="844"
+          fetchpriority="high"
+          decoding="async"
+          alt={linework.mobileAlt}
+        />
+        <figcaption id="eh-phone-cap">
+          <span class="eh__tag">Concept demo</span>
+          Linework Electrical, a fictional business
+        </figcaption>
+      </figure>
+    </div>
+
+    <div class="container">
+      <ul class="eh__facts" aria-label="Working with me">
+        <li>Designed and built by one person, start to finish</li>
+        <li>Scope and price agreed in writing first</li>
+        <li>Based in Southampton, working with businesses across the UK</li>
+      </ul>
+    </div>
+  </section>
+
+  <section
+    id="linework"
+    class="lw"
+    aria-labelledby="lw-heading"
+    style={`--p-bg:${t.bg};--p-ink:${t.ink};--p-muted:${t.muted};--p-line:${t.line};--p-accent:${t.accent};--p-accent-ink:${t.accentInk};`}
+  >
+    <div class="container">
+      <header class="lw__head">
+        <p class="lw__meta">
+          <span>Electrician</span>
+          <span class="lw__tag">Concept demo</span>
+          <span>Fictional business · {linework.setting}</span>
+        </p>
+        <h2 id="lw-heading" class="lw__heading">Linework Electrical, a website built for this trade.</h2>
+        <p class="lw__lead">
+          I designed and built Linework to show what an electrician's website
+          could do. It's a concept, not client work, and it's live for you to
+          try: switch the lights, open a service page, start a quote.
+        </p>
+      </header>
+
+      <figure class="lw__desktop reveal">
+        <img
+          src={`${dir}/desktop-1600.webp`}
+          srcset={`${dir}/desktop-960.webp 960w, ${dir}/desktop-1600.webp 1600w`}
+          sizes="(min-width: 1330px) 1232px, calc(100vw - 2 * clamp(1.25rem, 4vw, 3rem))"
+          width="1600"
+          height="1000"
+          loading="lazy"
+          decoding="async"
+          alt={linework.desktopAlt}
+        />
+        <figcaption class="lw__caption">The Linework homepage, with its lighting circuits switched on.</figcaption>
+      </figure>
+
+      <div class="lw__body">
+        <ol class="lw__list">
+          {inDemo.map((d, i) => (
+            <li>
+              <span class="lw__n" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
+              <div>
+                <h3>{d.title}</h3>
+                <p>{d.body}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+
+        <div class="lw__side">
+          <figure class="lw__detail reveal">
+            <img
+              src={`${dir}/plaster-960.webp`}
+              srcset={`${dir}/plaster-960.webp 960w, ${dir}/plaster-1600.webp 1600w`}
+              sizes="(min-width: 960px) 520px, 92vw"
+              width="1600"
+              height="1000"
+              loading="lazy"
+              decoding="async"
+              alt={linework.details?.[0]?.alt ?? ""}
+            />
+            <figcaption class="lw__caption">{linework.details?.[0]?.caption}</figcaption>
+          </figure>
+          <a class="lw__cta" href={linework.href}>
+            {linework.cta}
+            <Fragment set:html={arrow} />
+          </a>
+          <p class="lw__credit">{linework.credit}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="needs section" aria-labelledby="needs-heading">
+    <div class="container">
+      <div class="needs__intro">
+        <p class="eyebrow">What the site needs to do</p>
+        <h2 id="needs-heading" class="headline needs__heading">Built around how customers choose an electrician.</h2>
+        <p class="lead needs__lead">
+          People hiring an electrician want to know you do their kind of job,
+          that you're properly registered, and how to get a price. Your site
+          should answer all three quickly, especially on a phone.
+        </p>
+      </div>
+      <ol class="needs__grid">
+        {needs.map((n, i) => (
+          <li class="needs__item">
+            <span class="needs__n" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
+            <h3>{n.title}</h3>
+            <p>{n.body}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="supply section" aria-labelledby="supply-heading">
+    <div class="container supply__grid">
+      <div>
+        <p class="eyebrow">What I'll need from you</p>
+        <h2 id="supply-heading" class="headline supply__heading">You know the work. I'll shape the rest.</h2>
+        <p class="lead supply__lead">
+          You don't need to write the website. Give me the facts and the
+          photos, and I'll guide you on what's missing and help with the
+          wording.
+        </p>
+      </div>
+      <ul class="supply__list">
+        {supply.map((s) => <li>{s}</li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="how section" aria-labelledby="how-heading">
+    <div class="container">
+      <p class="eyebrow">How it works</p>
+      <h2 id="how-heading" class="headline how__heading">From first email to launch.</h2>
+      <ol class="how__list">
+        {steps.map((s, i) => (
+          <li>
+            <span class="how__n" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
+            <h3>{s.title}</h3>
+            <p>{s.body}</p>
+          </li>
+        ))}
+      </ol>
+      <p class="how__more">
+        <a href="/services/" class="link-arrow">
+          Everything I offer, including Google Business Profile help and hosting
+          <Fragment set:html={arrow} />
+        </a>
+      </p>
+    </div>
+  </section>
+
+  <section id="faq" class="faq section" aria-labelledby="faq-heading">
+    <div class="container faq__grid">
+      <div>
+        <p class="eyebrow">Questions</p>
+        <h2 id="faq-heading" class="headline faq__heading">What electricians ask first.</h2>
+      </div>
+      <div class="faq__list">
+        {faqs.map((f) => (
+          <details class="faq__item">
+            <summary>
+              <span>{f.q}</span>
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+            </summary>
+            <p>{f.a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <ContactBand
+    heading="Tell me about your electrical business."
+    body="A short email is enough to start: the work you do, where, and what you'd like the website to do. I'll reply personally, and once I understand what you need, you'll get a clear written quote."
+  />
+</SiteLayout>
+
+<style>
+  /* Hero ------------------------------------------------------------- */
+  .eh {
+    padding-block: clamp(3.5rem, 8vw, 6.5rem) clamp(2.5rem, 5vw, 4rem);
+  }
+
+  .eh__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.65fr);
+    gap: 2.5rem clamp(2.5rem, 6vw, 6rem);
+    align-items: center;
+  }
+
+  .eh__heading {
+    margin-top: 1.5rem;
+    font-size: clamp(2.6rem, 6.5vw, 5.75rem);
+    line-height: 0.98;
+    font-weight: 650;
+    letter-spacing: -0.04em;
+    max-width: 12ch;
+  }
+
+  .eh__lead {
+    margin-top: 1.75rem;
+    max-width: 52ch;
+  }
+
+  .eh__actions {
+    margin-top: 2.25rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem 1.75rem;
+  }
+
+  .eh__hint {
+    margin-top: 1rem;
+    font-size: 0.9rem;
+    color: var(--colour-muted);
+  }
+
+  .eh__hint a {
+    color: var(--colour-ink);
+    text-underline-offset: 0.2em;
+  }
+
+  .eh__phone {
+    justify-self: center;
+    width: min(100%, 300px);
+  }
+
+  .eh__phone img {
+    width: 100%;
+    height: auto;
+    border-radius: 28px;
+    box-shadow:
+      0 0 0 1px rgb(17 17 17 / 0.08),
+      0 30px 60px -30px rgb(17 17 17 / 0.45);
+  }
+
+  .eh__phone figcaption {
+    margin-top: 1rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.875rem;
+    color: var(--colour-muted);
+  }
+
+  .eh__tag,
+  .lw__tag {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.2rem 0.6rem;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .eh__tag {
+    background: var(--colour-ink);
+    color: var(--colour-bg);
+  }
+
+  .eh__facts {
+    margin-top: clamp(2.5rem, 5vw, 4rem);
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    border-top: 1px solid var(--colour-border);
+  }
+
+  .eh__facts li {
+    padding: 1.1rem 1.25rem 0 0;
+    font-size: 0.95rem;
+    line-height: 1.45;
+    color: var(--colour-text-2);
+  }
+
+  .eh__facts li::before {
+    content: "";
+    display: block;
+    width: 8px;
+    height: 8px;
+    margin-bottom: 0.75rem;
+    border-radius: 2px;
+    background: var(--colour-lime);
+    outline: 1px solid var(--colour-lime-ink);
+    outline-offset: -1px;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .eh__rise {
+      animation: eh-rise 0.8s var(--ease-out) both;
+    }
+
+    .eh__rise:nth-child(2) { animation-delay: 0.08s; }
+    .eh__rise:nth-child(3) { animation-delay: 0.16s; }
+    .eh__rise:nth-child(4) { animation-delay: 0.24s; }
+    .eh__phone { animation-delay: 0.2s; }
+  }
+
+  @keyframes eh-rise {
+    from {
+      opacity: 0;
+      transform: translateY(24px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  /* Linework band (in the demo's own palette) ------------------------- */
+  .lw {
+    background: var(--p-bg);
+    color: var(--p-ink);
+    padding-block: clamp(4rem, 8vw, 7rem);
+    scroll-margin-top: 4rem;
+  }
+
+  .lw :focus-visible {
+    outline: 2px solid var(--p-ink);
+    outline-offset: 3px;
+  }
+
+  .lw__meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 1rem;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--p-muted);
+  }
+
+  .lw__tag {
+    background: var(--p-accent);
+    color: var(--p-accent-ink);
+  }
+
+  .lw__heading {
+    margin-top: 1.25rem;
+    font-size: clamp(2rem, 4.4vw, 3.6rem);
+    line-height: 1.02;
+    font-weight: 640;
+    letter-spacing: -0.035em;
+    max-width: 18ch;
+    text-wrap: balance;
+  }
+
+  .lw__lead {
+    margin-top: 1.25rem;
+    max-width: 56ch;
+    font-size: clamp(1.05rem, 1.4vw, 1.2rem);
+    line-height: 1.55;
+    color: var(--p-muted);
+  }
+
+  .lw__desktop {
+    margin-top: clamp(2.5rem, 5vw, 3.5rem);
+  }
+
+  .lw__desktop img,
+  .lw__detail img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 12px;
+    box-shadow: 0 0 0 1px var(--p-line), 0 40px 80px -50px rgb(20 26 38 / 0.5);
+  }
+
+  .lw__caption {
+    margin-top: 0.75rem;
+    font-size: 0.875rem;
+    color: var(--p-muted);
+  }
+
+  .lw__body {
+    margin-top: clamp(2.5rem, 5vw, 4rem);
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    gap: 2.5rem clamp(2.5rem, 6vw, 6rem);
+    align-items: start;
+  }
+
+  .lw__list {
+    border-top: 1px solid var(--p-line);
+  }
+
+  .lw__list li {
+    display: grid;
+    grid-template-columns: 2.5rem minmax(0, 1fr);
+    gap: 0.75rem;
+    padding-block: 1.25rem;
+    border-bottom: 1px solid var(--p-line);
+  }
+
+  .lw__n {
+    padding-top: 0.2rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    color: var(--p-muted);
+  }
+
+  .lw__list h3 {
+    font-size: 1.2rem;
+    letter-spacing: -0.01em;
+  }
+
+  .lw__list p {
+    margin-top: 0.4rem;
+    line-height: 1.55;
+    color: var(--p-muted);
+  }
+
+  .lw__cta {
+    margin-top: 2rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    min-height: 52px;
+    padding: 0 1.5rem;
+    border-radius: 999px;
+    background: var(--p-accent);
+    color: var(--p-accent-ink);
+    font-weight: 600;
+    text-decoration: none;
+    transition: transform 0.3s var(--ease-out), box-shadow 0.3s var(--ease-out);
+  }
+
+  .lw__cta :global(svg) {
+    width: 18px;
+    height: 18px;
+    transition: transform 0.3s var(--ease-out);
+  }
+
+  .lw__cta:hover {
+    box-shadow: 0 14px 30px -16px var(--p-accent);
+  }
+
+  .lw__cta:hover :global(svg),
+  .lw__cta:focus-visible :global(svg) {
+    transform: translateX(3px);
+  }
+
+  .lw__cta:active {
+    transform: scale(0.98);
+  }
+
+  .lw__credit {
+    margin-top: 1.25rem;
+    max-width: 52ch;
+    font-size: 0.85rem;
+    line-height: 1.5;
+    color: var(--p-muted);
+  }
+
+  /* What the site needs ---------------------------------------------- */
+  .needs {
+    border-bottom: 1px solid var(--colour-border);
+  }
+
+  .needs__heading {
+    margin-top: 1.5rem;
+    max-width: 18ch;
+  }
+
+  .needs__lead {
+    margin-top: 1.25rem;
+    max-width: 56ch;
+  }
+
+  .needs__grid {
+    margin-top: clamp(2.5rem, 5vw, 3.5rem);
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  .needs__item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    padding: clamp(1.25rem, 2.5vw, 1.75rem);
+    border: 1px solid var(--colour-border);
+    border-radius: var(--radius-lg);
+    background: var(--colour-white);
+  }
+
+  .needs__n {
+    font-family: var(--font-display);
+    font-weight: 600;
+    color: var(--colour-muted);
+  }
+
+  .needs__item h3 {
+    font-size: 1.3rem;
+    letter-spacing: -0.015em;
+  }
+
+  .needs__item p {
+    color: var(--colour-text-2);
+    line-height: 1.55;
+  }
+
+  /* What you'll supply ----------------------------------------------- */
+  .supply {
+    background: var(--colour-white);
+    border-bottom: 1px solid var(--colour-border);
+  }
+
+  .supply__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: 2rem clamp(2.5rem, 6vw, 6rem);
+    align-items: start;
+  }
+
+  .supply__heading {
+    margin-top: 1.5rem;
+    max-width: 14ch;
+  }
+
+  .supply__lead {
+    margin-top: 1.25rem;
+    max-width: 44ch;
+  }
+
+  .supply__list {
+    border-top: 1px solid var(--colour-border);
+  }
+
+  .supply__list li {
+    position: relative;
+    padding: 1rem 0 1rem 1.6rem;
+    border-bottom: 1px solid var(--colour-border);
+    line-height: 1.5;
+  }
+
+  .supply__list li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 1.45rem;
+    width: 8px;
+    height: 8px;
+    border-radius: 2px;
+    background: var(--colour-lime);
+    outline: 1px solid var(--colour-lime-ink);
+    outline-offset: -1px;
+  }
+
+  /* How it works (matches /services/) -------------------------------- */
+  .how__heading,
+  .faq__heading {
+    margin-top: 1.5rem;
+  }
+
+  .how__list {
+    margin-top: clamp(2.5rem, 5vw, 4rem);
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 2rem;
+  }
+
+  .how__list li {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    padding-top: 1.25rem;
+    border-top: 2px solid var(--colour-ink);
+  }
+
+  .how__n {
+    font-family: var(--font-display);
+    font-weight: 600;
+    color: var(--colour-muted);
+  }
+
+  .how__list h3 {
+    font-size: 1.35rem;
+  }
+
+  .how__list p {
+    color: var(--colour-text-2);
+    line-height: 1.55;
+  }
+
+  .how__more {
+    margin-top: 2.5rem;
+  }
+
+  /* Questions (matches /services/) ----------------------------------- */
+  .faq {
+    background: var(--colour-white);
+    border-top: 1px solid var(--colour-border);
+  }
+
+  .faq__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    gap: clamp(2rem, 6vw, 6rem);
+    align-items: start;
+  }
+
+  .faq__item {
+    border-bottom: 1px solid var(--colour-border);
+  }
+
+  .faq__item:first-child {
+    border-top: 1px solid var(--colour-border);
+  }
+
+  .faq__item summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    min-height: 44px;
+    padding-block: 1.25rem;
+    cursor: pointer;
+    list-style: none;
+    font-weight: 600;
+    font-size: 1.05rem;
+  }
+
+  .faq__item summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .faq__item summary svg {
+    width: 1.25rem;
+    height: 1.25rem;
+    flex-shrink: 0;
+    transition: transform var(--dur-fast) var(--ease-out);
+  }
+
+  .faq__item[open] summary svg {
+    transform: rotate(180deg);
+  }
+
+  .faq__item p {
+    padding-bottom: 1.5rem;
+    color: var(--colour-text-2);
+    line-height: 1.6;
+    max-width: 62ch;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .lw__cta:hover :global(svg),
+    .lw__cta:focus-visible :global(svg),
+    .lw__cta:active {
+      transform: none;
+    }
+  }
+
+  /* Layout changes --------------------------------------------------- */
+  @media (max-width: 960px) {
+    .eh__grid,
+    .lw__body,
+    .supply__grid,
+    .faq__grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .eh__phone {
+      justify-self: start;
+      width: min(70%, 260px);
+    }
+
+    .needs__grid,
+    .how__list {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 640px) {
+    .eh__facts,
+    .needs__grid,
+    .how__list {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .eh__facts li {
+      padding-right: 0;
+    }
+  }
+</style>
