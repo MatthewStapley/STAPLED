@@ -16,6 +16,7 @@
 // anything awaiting a decision is marked with a <ToConfirm> (visible in
 // development, hidden in production, and caught by `npm run check:publish`).
 import LegalLayout from "../layouts/LegalLayout.astro";
+import ToConfirm from "../components/ToConfirm.astro";
 import { contact, business } from "../data/config";
 
 const lastUpdated = "27 November 2026";
@@ -36,6 +37,7 @@ const sections = [
   { id: "after-hosting", label: "After hosting ends" },
   { id: "domain", label: "Your domain and content" },
   { id: "personal-data", label: "Personal data in your content" },
+  { id: "portal", label: "Using the client portal" },
   { id: "late", label: "If a payment is late" },
   { id: "refunds", label: "Refunds and your rights" },
   { id: "cancel-14", label: "14-day cancellation (personal buyers)" },
@@ -52,6 +54,8 @@ const sections = [
   lastUpdated={lastUpdated}
   sections={sections}
 >
+
+  <ToConfirm note="New version with the 'Using the client portal' section. Publish on the coordinated release day only (portal docs/TERMS-PORTAL-RELEASE.md): set lastUpdated to that day's date (never 27 November 2026, which is already a published version), then remove this note." />
 
   <section id="about">
     <h2>About these terms</h2>
@@ -562,6 +566,109 @@ const sections = [
       I didn't keep something, such as a photo you've decided not to use,
       tell me and I'll delete it.
     </p>
+  </section>
+
+  <section id="portal">
+    <h2>Using the client portal</h2>
+    <p>
+      I may invite you, and people who work with you, to the Stapled client
+      portal at portal.stapled.co.uk, to send website change requests,
+      messages and files. This section covers using it.
+    </p>
+
+    <h3>Who agrees to what</h3>
+    <ul>
+      <li>
+        Each person I invite agrees to this section for their own use of the
+        portal when they accept their invitation.
+      </li>
+      <li>
+        That's separate from your business's agreement with me, which is only
+        made when your business accepts a quote, as described in{" "}
+        <a href="#quotes">quotes and accepting them</a>. Joining the portal
+        doesn't accept a quote, agree to any work or price, or create any
+        obligation to pay, for you or your business.
+      </li>
+      <li>
+        There's no separate charge for using the portal.
+      </li>
+    </ul>
+
+    <h3>Keeping your account secure</h3>
+    <ul>
+      <li>
+        Your account is for you only. Don't share your password or let
+        anyone else use your account; I can invite them separately.
+      </li>
+      <li>
+        Use a password you don't use anywhere else, and I recommend turning
+        on two-factor sign-in in your account settings.
+      </li>
+      <li>
+        If you think someone else knows your password or has used your
+        account, change your password and tell me straight away at{" "}
+        <a href={`mailto:${contact.email}`}>{contact.email}</a>.
+      </li>
+    </ul>
+
+    <h3>Acceptable use</h3>
+    <p>Only use the portal for your business's website work with me. Don't:</p>
+    <ul>
+      <li>
+        send anything unlawful, or anything you don't have the right to
+        share (for information about other people, see{" "}
+        <a href="#personal-data">personal data in your content</a>);
+      </li>
+      <li>upload anything designed to cause harm, such as malware;</li>
+      <li>
+        try to reach other people's accounts, other businesses' information,
+        or parts of the portal you haven't been given access to;
+      </li>
+      <li>
+        try to disrupt or overload the portal, or test its security, without
+        my written permission.
+      </li>
+    </ul>
+
+    <h3>Suspending or removing access</h3>
+    <ul>
+      <li>
+        I may suspend or remove an account if it's misused, if I reasonably
+        think it's been compromised, or if that's needed to keep the portal or
+        other clients' information safe. Where I can, I'll tell you first and
+        explain why.
+      </li>
+      <li>
+        Your business can ask me to remove someone's access at any time, for
+        example when they leave. Access can also end when our work together
+        ends.
+      </li>
+      <li>
+        Removing someone's access doesn't end your business's agreement with
+        me. What happens to the requests, messages and files they sent is set
+        out in the portal's{" "}
+        <a href="https://portal.stapled.co.uk/privacy">privacy notice</a>.
+      </li>
+    </ul>
+
+    <h3>Availability</h3>
+    <ul>
+      <li>
+        I'll try to keep the portal working, but I can't promise it will
+        always be available or free of errors. It may be unavailable during
+        maintenance or updates, or when a service it relies on has a problem.
+      </li>
+      <li>
+        If it's unavailable, email me at{" "}
+        <a href={`mailto:${contact.email}`}>{contact.email}</a> instead. I'll
+        handle requests sent by email in the same way.
+      </li>
+      <li>
+        I may change the portal, or stop offering it. If I stop offering it,
+        I'll give you reasonable notice where I can, and help you get copies
+        of the files and messages you sent through it.
+      </li>
+    </ul>
   </section>
 
   <section id="late">
