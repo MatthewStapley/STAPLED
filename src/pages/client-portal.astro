@@ -1,0 +1,170 @@
+---
+// The client portal: what it is, what clients can do in it, and how to sign
+// in. Accounts are invitation-only. Payments and notification emails aren't
+// switched on in the portal, so they aren't mentioned here.
+import SiteLayout from "../layouts/SiteLayout.astro";
+import PageHero from "../components/ui/PageHero.astro";
+import ContactBand from "../components/ui/ContactBand.astro";
+
+const SIGN_IN = "https://portal.stapled.co.uk/sign-in";
+
+const features = [
+  {
+    title: "Ask for changes",
+    body: "Request an update to your website in a few words, and add as much detail as you like.",
+  },
+  {
+    title: "Send photos and files",
+    body: "Upload photos and documents with your request, so nothing gets lost in an email thread.",
+  },
+  {
+    title: "Message me",
+    body: "Keep our conversation next to the work it's about, instead of spread across texts and emails.",
+  },
+  {
+    title: "Track progress",
+    body: "See the status of each request as I work on it, from received to completed.",
+  },
+];
+---
+
+<SiteLayout
+  title="Client portal | Stapled."
+  description="The Stapled client portal keeps website requests, messages, files and progress updates in one place. Accounts are invitation-only for Stapled clients."
+  path="/client-portal/"
+>
+  <PageHero
+    eyebrow="Client portal"
+    heading="Your website work, in one place."
+    lead="The client portal is where my clients send website requests, messages and files, and see how each request is getting on."
+  >
+    <div class="portal-actions">
+      <a href={SIGN_IN} class="btn btn--lime">
+        Sign in to the portal
+        <svg class="btn__arrow" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+      </a>
+      <a href="/contact/" class="btn btn--outline">Need an account? Contact Matt</a>
+    </div>
+    <p class="portal-note">
+      Accounts are invitation-only. When we start working together, I'll send
+      you a personal link to set up your account.
+    </p>
+  </PageHero>
+
+  <section class="features section" aria-labelledby="features-heading">
+    <div class="container">
+      <p class="eyebrow">What you can do</p>
+      <h2 id="features-heading" class="headline features__heading">Everything about your website, together.</h2>
+      <ul class="features__grid">
+        {features.map((f) => (
+          <li class="features__item reveal">
+            <h3>{f.title}</h3>
+            <p>{f.body}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="why section section--tight" aria-labelledby="why-heading">
+    <div class="container why__inner">
+      <p class="eyebrow">Why I built it</p>
+      <h2 id="why-heading" class="headline why__heading">Less chasing, fewer lost details.</h2>
+      <p class="why__text">
+        Requests, photos and replies used to end up scattered across emails and
+        messages. The portal keeps it all together, so it's easier for you to ask
+        for what you need, and easier for me to get it right.
+      </p>
+      <p class="why__small">
+        Using the portal is covered by the <a href="/terms/#portal">client portal section of my terms</a>
+        and the portal's own <a href="https://portal.stapled.co.uk/privacy">privacy notice</a>.
+      </p>
+    </div>
+  </section>
+
+  <ContactBand />
+</SiteLayout>
+
+<style>
+  .portal-actions {
+    margin-top: 2.25rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  .portal-note {
+    margin-top: 1.25rem;
+    max-width: 52ch;
+    color: var(--colour-text-2);
+  }
+
+  .features {
+    background: var(--colour-white);
+    border-top: 1px solid var(--colour-border);
+  }
+
+  .features__heading {
+    margin-top: 1.5rem;
+    max-width: 20ch;
+  }
+
+  .features__grid {
+    margin-top: clamp(2.5rem, 5vw, 4rem);
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem;
+  }
+
+  .features__item {
+    padding: clamp(1.5rem, 3vw, 2.25rem);
+    border: 1px solid var(--colour-border);
+    border-radius: var(--radius-lg);
+    background: var(--colour-bg);
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .features__item h3 {
+    font-size: 1.4rem;
+  }
+
+  .features__item p {
+    color: var(--colour-text-2);
+    line-height: 1.6;
+  }
+
+  .why__inner {
+    max-width: 52rem;
+  }
+
+  .why__heading {
+    margin-top: 1.5rem;
+  }
+
+  .why__text {
+    margin-top: 1.5rem;
+    font-size: 1.0625rem;
+    line-height: 1.65;
+    color: var(--colour-text-2);
+    max-width: 58ch;
+  }
+
+  .why__small {
+    margin-top: 1.5rem;
+    font-size: 0.9rem;
+    color: var(--colour-text-2);
+  }
+
+  @media (max-width: 720px) {
+    .features__grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .portal-actions .btn {
+      width: 100%;
+      justify-content: center;
+    }
+  }
+</style>

@@ -145,6 +145,7 @@ export const nav = [
   { label: "Services", href: "/services/" },
   { label: "About", href: "/about/" },
   { label: "Contact", href: "/contact/" },
+  { label: "Client portal", href: "/client-portal/" },
 ];
 
 // "Talk about your business" is the one primary call to action site-wide.
