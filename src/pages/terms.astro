@@ -16,6 +16,7 @@
 // anything awaiting a decision is marked with a <ToConfirm> (visible in
 // development, hidden in production, and caught by `npm run check:publish`).
 import LegalLayout from "../layouts/LegalLayout.astro";
+import ToConfirm from "../components/ToConfirm.astro";
 import { contact, business } from "../data/config";
 
 const lastUpdated = "28 October 2026";
@@ -35,6 +36,7 @@ const sections = [
   { id: "handover", label: "Handover" },
   { id: "after-hosting", label: "After hosting ends" },
   { id: "domain", label: "Your domain and content" },
+  { id: "personal-data", label: "Personal data in your content" },
   { id: "late", label: "If a payment is late" },
   { id: "refunds", label: "Refunds and your rights" },
   { id: "cancel-14", label: "14-day cancellation (personal buyers)" },
@@ -51,6 +53,8 @@ const sections = [
   lastUpdated={lastUpdated}
   sections={sections}
 >
+  <ToConfirm note="New version with the 'Personal data in your content' section. On publication day: set lastUpdated to that day's date (now still 28 October 2026), save the 28 October version privately with the earlier versions, then remove this note. Existing clients' quotes name the version they accepted; send them the new version." />
+
   <section id="about">
     <h2>About these terms</h2>
     <p>
@@ -448,6 +452,118 @@ const sections = [
         another provider. From then on, renewing it is up to you.
       </li>
     </ul>
+  </section>
+
+  <section id="personal-data">
+    <h2>Personal data in your content</h2>
+    <p>
+      Some of the content you give me for your website may include
+      information about other people, such as staff photos, customer names
+      in testimonials, or contact details. For that information, you decide
+      what goes on your website and why, and I handle it on your behalf. In
+      data protection law, you're the <strong>controller</strong> and I'm
+      your <strong>processor</strong>. This section is our agreement about
+      how I handle it.
+    </p>
+
+    <h3>What I handle, and why</h3>
+    <ul>
+      <li>
+        <strong>What:</strong> names, photos, job titles, quotes and contact
+        details of people connected with your business, such as staff,
+        customers and suppliers, contained in content you send me.
+      </li>
+      <li>
+        <strong>Why:</strong> only to build, update, host and back up your
+        website as agreed in your quote, and to keep a record of the work.
+      </li>
+      <li>
+        <strong>How long:</strong> for as long as I'm working on or hosting
+        your website, and then as described in{" "}
+        <a href="#after-hosting">after hosting ends</a> and{" "}
+        <a href="#backups">backups</a>.
+      </li>
+    </ul>
+
+    <h3>What I promise</h3>
+    <ul>
+      <li>
+        I'll only use it to do the work you've asked for, following your
+        instructions, including about where it's sent. If I think an
+        instruction breaks data protection law, I'll tell you.
+      </li>
+      <li>Anyone who works on it for me will keep it confidential.</li>
+      <li>
+        I'll keep it secure: accounts protected with two-factor sign-in
+        where the service offers it, encrypted backups, and access limited
+        to what the work needs.
+      </li>
+      <li>
+        Your website's code is stored publicly, as the website itself is, so
+        I only add content to it once you've approved it for your website.
+        Drafts and anything you haven't approved stay out of it.
+      </li>
+      <li>
+        If I become aware of a breach affecting it, I'll tell you without
+        undue delay, with what I know, so you can meet your own duties.
+      </li>
+      <li>
+        If someone asks you to see, correct or delete their information,
+        I'll help you respond. If someone contacts me directly about it,
+        I'll pass the request to you.
+      </li>
+      <li>
+        I'll help you with security, breach notification and impact
+        assessments as far as the work I do for you is involved.
+      </li>
+      <li>
+        When our agreement ends, I'll return or delete it as described in{" "}
+        <a href="#handover">handover</a> and{" "}
+        <a href="#after-hosting">after hosting ends</a>, except where the
+        law requires me to keep a copy.
+      </li>
+      <li>
+        I'll give you the information you reasonably need to check I'm
+        keeping to this section, and answer reasonable questions about it.
+      </li>
+    </ul>
+
+    <h3>Services I use</h3>
+    <p>
+      I use these services to store, host and back up your content: Google
+      (the Gmail account where your emails and files arrive), GitHub (where
+      your website's code is stored and hosted), and Backblaze (encrypted
+      backups, in Amsterdam). If you use the client portal, Supabase (its
+      database and file storage, in London) and Render (which runs it)
+      handle what you send through it.
+    </p>
+    <p>
+      You authorise me to use them. I'll tell you before I add or replace
+      one that handles your content, and you can object. If we can't
+      resolve your objection, you can end the affected service without a
+      cancellation charge. I'll only use services that commit to protecting
+      the information to the standard data protection law requires, and I
+      remain responsible to you for them.
+    </p>
+
+    <h3>Outside the UK</h3>
+    <p>
+      Some of these services, or their support staff, are outside the UK,
+      for example in the EU or the US. Where that counts as a transfer, I
+      rely on the safeguards UK law recognises, such as the UK Addendum to
+      the EU standard contractual clauses or the UK Extension to the EU-US
+      Data Privacy Framework. The <a href="/privacy/">privacy policy</a>,
+      and the portal's own privacy notice for the portal, say where each
+      service is based.
+    </p>
+
+    <h3>Your part</h3>
+    <p>
+      Please only send me information you're allowed to share, and tell the
+      people concerned that it will appear on your website. If you'd rather
+      I didn't keep something, such as a photo you've decided not to use,
+      tell me and I'll delete it.
+    </p>
   </section>
 
   <section id="late">

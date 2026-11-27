@@ -10,14 +10,16 @@
 // payment provider, no CRM and no spreadsheet service in use. Weekly
 // backups of hosted client websites' repositories go to Backblaze B2, EU
 // Central (Amsterdam), under Backblaze's UK DPA (since 23 Oct 2026). The
-// earlier Dropbox archives were deleted on 23 Oct 2026; Dropbox Basic keeps
-// deleted files recoverable for 30 days, so mention Dropbox until 22 Nov
-// 2026, then remove it from this page.
+// earlier Dropbox archives were deleted on 23 Oct 2026 and were
+// unrecoverable from 22 Nov 2026, so Dropbox is no longer listed. Clients
+// invited to the client portal (portal.stapled.co.uk) are covered by the
+// portal's own privacy notice, which names its providers.
 // Client websites currently hosted by Matt are on GitHub
 // Pages (verified 22 Oct 2026 for barberwarnz.co.uk and
 // leroydrivinginstructor.co.uk). If any of that changes, update this page
 // first.
 import LegalLayout from "../layouts/LegalLayout.astro";
+import ToConfirm from "../components/ToConfirm.astro";
 import { contact, business } from "../data/config";
 
 const lastUpdated = "28 October 2026";
@@ -46,6 +48,8 @@ const sections = [
   lastUpdated={lastUpdated}
   sections={sections}
 >
+    <ToConfirm note="New version: client portal added, Dropbox removed. Publish only once the portal's privacy notice is live at portal.stapled.co.uk/privacy (this page links to it). On publication day: set lastUpdated to that day's date (now still 28 October 2026), then remove this note." />
+
     <section id="who">
       <h2>Who I am</h2>
       <p>
@@ -191,12 +195,12 @@ const sections = [
           with Backblaze too.
         </li>
         <li>
-          <strong>Dropbox</strong> briefly held a few earlier backup copies of
-          those websites in October 2026, before I moved backups to
-          Backblaze. I deleted them on 23 October 2026. Dropbox keeps deleted
-          files recoverable for 30 days before removing them permanently, so
-          they'll be gone from Dropbox by 22 November 2026. No new backups go
-          to Dropbox.
+          <strong>The client portal.</strong> If you're a client I've invited
+          to the Stapled client portal, the requests, messages and files you
+          send through it are handled by the providers that run it. Its own{" "}
+          <a href="https://portal.stapled.co.uk/privacy">privacy notice</a>{" "}
+          explains what it collects, which providers it uses and where they
+          are, and how long it keeps things.
         </li>
         <li>
           <strong>My bank</strong> processes any payments you make to me by
@@ -204,8 +208,8 @@ const sections = [
         </li>
       </ul>
       <p>
-        I don't currently use a payment provider, customer database or
-        spreadsheet service for your details. If I start using one, or host
+        Apart from the client portal, I don't currently use a payment
+        provider, customer database or spreadsheet service for your details. If I start using one, or host
         a client's website somewhere other than GitHub, I'll update this
         policy first.
       </p>
@@ -219,12 +223,13 @@ const sections = [
       <h2>Information sent outside the UK</h2>
       <p>
         Backblaze stores backups in the European Economic Area, which UK law
-        recognises as providing adequate protection. Google, GitHub and
-        Dropbox are based in, or store information in, the
+        recognises as providing adequate protection. Google and GitHub are
+        based in, or store information in, the
         United States and other countries outside the UK. They each describe
         in their own privacy information the safeguards they rely on for
         this, such as UK adequacy regulations (including the UK–US "data
-        bridge") or approved contract terms. Email me if you'd like more
+        bridge") or approved contract terms. The client portal's privacy
+        notice covers the providers it uses. Email me if you'd like more
         detail.
       </p>
     </section>
