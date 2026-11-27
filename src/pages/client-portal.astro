@@ -67,7 +67,7 @@ const features = [
   </section>
 
   <section class="why section section--tight" aria-labelledby="why-heading">
-    <div class="container why__inner">
+    <div class="container">
       <p class="eyebrow">Why I built it</p>
       <h2 id="why-heading" class="headline why__heading">Less chasing, fewer lost details.</h2>
       <p class="why__text">
@@ -76,8 +76,9 @@ const features = [
         for what you need, and easier for me to get it right.
       </p>
       <p class="why__small">
-        Using the portal is covered by the <a href="/terms/#portal">client portal section of my terms</a>
-        and the portal's own <a href="https://portal.stapled.co.uk/privacy">privacy notice</a>.
+        Using the portal is covered by the{" "}
+        <a href="/terms/#portal">client portal section of my terms</a> and the portal's own{" "}
+        <a href="https://portal.stapled.co.uk/privacy">privacy notice</a>.
       </p>
     </div>
   </section>
@@ -135,12 +136,9 @@ const features = [
     line-height: 1.6;
   }
 
-  .why__inner {
-    max-width: 52rem;
-  }
-
   .why__heading {
     margin-top: 1.5rem;
+    max-width: 20ch;
   }
 
   .why__text {
