@@ -16,10 +16,9 @@
 // anything awaiting a decision is marked with a <ToConfirm> (visible in
 // development, hidden in production, and caught by `npm run check:publish`).
 import LegalLayout from "../layouts/LegalLayout.astro";
-import ToConfirm from "../components/ToConfirm.astro";
 import { contact, business } from "../data/config";
 
-const lastUpdated = "27 November 2026";
+const lastUpdated = "27 November 2026 (revision 2)";
 
 const sections = [
   { id: "about", label: "About these terms" },
@@ -55,7 +54,6 @@ const sections = [
   sections={sections}
 >
 
-  <ToConfirm note="New version with the 'Using the client portal' section. Publish on the coordinated release day only (portal docs/TERMS-PORTAL-RELEASE.md): set lastUpdated to that day's date (never 27 November 2026, which is already a published version), then remove this note." />
 
   <section id="about">
     <h2>About these terms</h2>
