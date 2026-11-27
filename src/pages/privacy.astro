@@ -19,10 +19,9 @@
 // leroydrivinginstructor.co.uk). If any of that changes, update this page
 // first.
 import LegalLayout from "../layouts/LegalLayout.astro";
-import ToConfirm from "../components/ToConfirm.astro";
 import { contact, business } from "../data/config";
 
-const lastUpdated = "28 October 2026";
+const lastUpdated = "27 November 2026";
 
 const sections = [
   { id: "who", label: "Who I am" },
@@ -48,7 +47,6 @@ const sections = [
   lastUpdated={lastUpdated}
   sections={sections}
 >
-    <ToConfirm note="New version: client portal added, Dropbox removed. Publish only once the portal's privacy notice is live at portal.stapled.co.uk/privacy (this page links to it). On publication day: set lastUpdated to that day's date (now still 28 October 2026), then remove this note." />
 
     <section id="who">
       <h2>Who I am</h2>
