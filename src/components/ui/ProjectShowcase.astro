@@ -1,15 +1,16 @@
 ---
 // The concept websites, shown large. A graphite introduction with an index,
 // then one band per project in that project's own palette, each with a
-// different composition so the three read as different pieces of work:
+// different composition so they read as different pieces of work:
 //   1. Transom (featured): full-width desktop capture, then the copy beside
 //      a short motion preview taken from the demo.
 //   2. Linework: captures left, copy right.
 //   3. FORM: copy left, captures right.
+//   4. Ridge & Row: featured again, with its scroll-built roof as the loop.
 // Every project states it is a concept, with a plain "Explore" link to the
 // live demo. Nothing needs hovering to be found.
 //
-// Motion: only Transom's preview moves. It's a 124 KB muted loop that plays
+// Motion: Transom's and Ridge & Row's previews move. Each is a small muted loop that plays
 // while on screen, pauses when off screen, has a visible pause button, and
 // never autoplays for reduced-motion visitors (they get the still poster,
 // with a play button). Without JavaScript the poster shows.
@@ -35,7 +36,7 @@ const arrow = `<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="
     <div class="container work__intro-grid">
       <div>
         <p class="eyebrow">Concept work</p>
-        <h2 id="work-heading" class="work__heading">Three trades. Three very different websites.</h2>
+        <h2 id="work-heading" class="work__heading">Four trades. Four very different websites.</h2>
       </div>
       <div>
         <p class="lead work__lead">
@@ -631,6 +632,11 @@ const arrow = `<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="
 
   .project--form .project__name {
     font-weight: 380;
+    letter-spacing: -0.035em;
+  }
+
+  .project--ridgerow .project__name {
+    font-weight: 680;
     letter-spacing: -0.035em;
   }
 

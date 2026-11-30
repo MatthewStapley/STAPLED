@@ -1,7 +1,7 @@
 // ---------------------------------------------------------------------------
 // CONCEPT PROJECTS
 // ---------------------------------------------------------------------------
-// The three finished concept websites shown on the homepage and on
+// The four finished concept websites shown on the homepage and on
 // /possibilities/. Each is a fictional business Matt designed and built, on
 // its own GitHub Pages site. They are concepts, never client work, and every
 // presentation of them must say so.
@@ -10,13 +10,14 @@
 // in one folder per project under public/images/:
 //   desktop-960 / desktop-1600 (16:10), mobile-390 / mobile-780 (390:844).
 // FORM and Linework were captured 28 Oct and 6 Nov 2026; Transom on
-// 13 Nov 2026.
+// 13 Nov 2026; Ridge & Row on 30 Nov 2026 (its loop is frames of the live
+// demo's roof assembling).
 //
 // `theme` borrows each demo's own palette so every project keeps its
 // identity inside the Stapled. page. Text/background pairs meet WCAG AA.
 // ---------------------------------------------------------------------------
 
-import { bathroomDemoUrl, electricianDemoUrl, scaffoldingDemoUrl } from "./config";
+import { bathroomDemoUrl, electricianDemoUrl, roofingDemoUrl, scaffoldingDemoUrl } from "./config";
 
 export interface ProjectDetail {
   src: string; // path without the -960/-1600.webp suffix
@@ -176,6 +177,52 @@ export const projects: Project[] = [
         src: "/images/form-demo/gallery-section",
         alt: "The demo's 'Rooms worth borrowing from' gallery, explaining the photos are Unsplash inspiration, not FORM projects.",
         caption: "An inspiration gallery that says plainly where its photos come from.",
+      },
+    ],
+  },
+  {
+    slug: "ridgerow",
+    name: "Ridge & Row Roofing",
+    sector: "Roofer",
+    setting: "Leeds and West Yorkshire",
+    summary:
+      "A slate roofing demo with a scroll-built roof, a before-and-after project and a quick quote flow. As you scroll, a slate roof is rebuilt from overhead: membrane, battens, then every course from the eaves to the ridge. Then a full re-roof is shown before and after.",
+    highlights: [
+      "A 3D slate roof that assembles course by course as you scroll",
+      "A before-and-after re-roof you can drag across",
+      "Re-roofs first, with tiled, flat and repair work given their own place",
+      "A three-step quote flow that checks the postcode",
+    ],
+    href: roofingDemoUrl,
+    cta: "Explore the Ridge & Row demo",
+    credit:
+      "Ridge & Row Roofing is a fictional business I designed and built. A concept, not client work. Its project photos are AI-generated illustrations, labelled in the demo, and the 3D roof is an original model built in code.",
+    imageDir: "/images/ridge-row-demo",
+    desktopAlt:
+      "The Ridge & Row Roofing concept on a laptop: a finished slate roof seen from above on a stone house, beside a count of 1,677 slates laid and the five build stages from rafters to ridge.",
+    mobileAlt:
+      "The same concept on a phone: the finished slate roof above the slate count, with a full-width quote button at the bottom.",
+    theme: {
+      bg: "#23272c",
+      ink: "#f3f0ea",
+      muted: "#a9b0b7",
+      line: "rgb(243 240 234 / 0.16)",
+      accent: "#a4553b",
+      accentInk: "#ffffff",
+    },
+    motion: {
+      src: "/images/ridge-row-demo/build-720.mp4",
+      poster: "/images/ridge-row-demo/build-poster-720.webp",
+      width: 720,
+      height: 798,
+      caption: "From the demo: the roof is rebuilt as you scroll, from bare rafters to the ridge.",
+      alt: "A stone house seen from above: bare rafters are covered with membrane and battens, then slate is laid course by course from the eaves to the ridge.",
+    },
+    details: [
+      {
+        src: "/images/ridge-row-demo/compare",
+        alt: "Ridge & Row's featured re-roof: an aerial photo of a slate roof split down the middle, the worn, mossy roof on the left and the new slate on the right, with Before, Split and After buttons.",
+        caption: "A featured re-roof, before and after the same roof. The photos are AI-generated and labelled as illustrative.",
       },
     ],
   },

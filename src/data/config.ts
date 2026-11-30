@@ -95,6 +95,12 @@ export const electricianDemoUrl =
 export const scaffoldingDemoUrl =
   "https://matthewstapley.github.io/stapled-scaffolding-demo/";
 
+// The roofing demo (Ridge & Row Roofing), also a separate project
+// (github.com/MatthewStapley/stapled-roofing-demo) on GitHub Pages.
+// REPLACE if it moves to a custom domain.
+export const roofingDemoUrl =
+  "https://matthewstapley.github.io/stapled-roofing-demo/";
+
 // Interactive Concepts — full standalone concept pages (unlike the
 // visual-only cards in Work.astro), each showing a distinct brand built
 // for a different local trade. Fictional businesses only, invented for
